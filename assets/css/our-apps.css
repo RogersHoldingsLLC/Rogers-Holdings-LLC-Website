@@ -49,3 +49,8 @@
 .rh-apps .rh-app-copy p{max-width:40ch}
 .rh-apps .rh-app-actions{margin-top:9px}
 @container(max-width:420px){.rh-apps .rh-app-copy{padding:14px 12px;column-gap:9px;grid-template-columns:36px minmax(0,1fr)}.rh-apps .rh-app-copy .rh-app-icon{width:36px;height:36px}.rh-apps .rh-app-actions{gap:6px 10px}}
+
+/* Keep the dedicated page's light type on a high-contrast graphite surface. */
+body.rh-apps-page #main-content{background:#181a1d;color:#f5eddb}
+body.rh-apps-page > .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
