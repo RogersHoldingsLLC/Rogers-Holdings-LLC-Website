@@ -1,0 +1,38 @@
+.rh-apps{padding:34px 0 36px;margin:27px 0 28px;border-block:1px solid #ddc9a144;color:#f5eddb;container-type:inline-size;}
+.rh-apps .rh-apps-intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:20px}
+.rh-apps .rh-apps-intro h3{margin:0;color:#fff1d5;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
+.rh-apps .rh-apps-intro>p{max-width:33ch;color:#d8cdb8;line-height:1.45;margin:0 0 3px;font-size:15px}
+.rh-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
+.rh-app-card{background:radial-gradient(ellipse at 100% 12%,#6954354f,transparent 73%),#20201d; border:1px solid #bda16d57;border-radius:20px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);align-items:center;gap:13px;padding:24px 19px 14px;min-width:0;--accent:#ead09d;box-shadow:0 16px 36px #0004;}
+.rh-app-shelf{background:radial-gradient(ellipse at 100% 12%,#4e8c9960,transparent 73%),#1b2838;border-color:#accbd04c;--accent:#c0e6df;}
+.rh-app-copy{min-width:0;align-self:center;padding-bottom:12px}
+.rh-app-copy .rh-app-icon{display:block;width:56px;height:56px;border-radius:15px;object-fit:cover;margin-bottom:15px;box-shadow:0 6px 17px #0005}
+.rh-app-copy .rh-app-label{display:inline-block;color:var(--accent);font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;}
+.rh-app-copy h4{color:#fff6e4;margin:4px 0 8px;line-height:1.05;font-size:clamp(25px,3.7cqi,47px);letter-spacing:-.055em;white-space:normal;}
+.rh-app-copy p{margin:0;color:#f5eee2;font-size:14px;max-width:26ch;line-height:1.48}
+.rh-app-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:15px;}
+.rh-app-actions button{font:inherit;font-weight:750;font-size:12px;background:var(--accent);color:#1c242b;border:1px solid transparent;padding:8px 9px;border-radius:6px;white-space:nowrap}
+.rh-app-actions a{color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:3px;}
+.rh-app-figure{width:100%;min-width:0;margin:0;text-align:center;}
+.rh-app-phone{background:#161719;border-radius:20px;padding:5px;border:1px solid #c4ad7d;border-bottom-color:#74603b;box-shadow:0 14px 24px #0007;margin:auto;width:min(100%,172px);height:241px;overflow:hidden}
+.rh-app-shelf .rh-app-phone{border-color:#8eaab0;}
+.rh-app-phone img{width:100%;height:auto;display:block;border-radius:15px;}
+.rh-app-figure figcaption{font-size:9px;color:#e4dbc9;margin-top:8px;}
+@container (max-width:780px){.rh-apps-grid{grid-template-columns:minmax(0,1fr)}.rh-app-card{padding:21px 14px 13px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.rh-apps .rh-apps-intro{align-items:start;flex-direction:column;gap:8px}.rh-app-figure figcaption{font-size:8px}}
+@container (max-width:320px){.rh-app-card{gap:7px;padding-inline:10px}.rh-app-phone{height:202px}.rh-app-actions{gap:7px}.rh-app-copy p{font-size:12px}}
+.rh-apps .rh-apps-intro :is(h1,h2){margin:0;color:#fff1d5;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
+.rh-app-actions a{display:inline-flex;align-items:center;min-height:44px;}
+.rh-app-actions .rh-app-request{font-size:12px;font-weight:750;background:var(--accent);color:#1c242b;padding:8px 10px;border-radius:6px;text-decoration:none;}
+.rh-app-actions a:focus-visible,.rh-app-more:focus-visible,.rh-apps-breadcrumb:focus-visible{outline:2px solid #fff1d5;outline-offset:4px}
+.rh-app-more,.rh-apps-breadcrumb{display:inline-flex;align-items:center;min-height:44px;color:#ead09d;text-underline-offset:4px}
+.rh-app-more{margin-top:13px}
+.rh-apps-page{background:#181a1d;color:#f5eddb;}
+.rh-apps-page .rh-apps-shell{width:min(1160px,calc(100% - 36px));margin-inline:auto;padding-block:clamp(24px,6vw,75px)}
+.rh-apps-page .rh-apps{margin:4px 0 0;border-top:0;padding-top:16px}
+.rh-apps-page .rh-selected-kicker{color:#dfc995;margin:0 0 8px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
+.rh-apps-page .rh-app-card{align-items:start;}
+.rh-apps-page .rh-app-copy h2{color:#fff6e4;margin:4px 0 8px;font-size:clamp(25px,3.7cqi,47px);line-height:1.05;letter-spacing:-.055em}
+.rh-apps-page .rh-app-details{margin:14px 0 0;padding:0 0 0 18px;font-size:13px;color:#e7dcc9;line-height:1.5;}
+.rh-apps-page .rh-app-details li{margin:4px 0}
+.rh-apps-page .rh-beta-expectations{color:#ded6c6;max-width:65ch;line-height:1.6;margin:24px 0 0;font-size:15px;}
+@container(max-width:380px){.rh-app-actions .rh-app-request{font-size:11px;padding-inline:6px}}

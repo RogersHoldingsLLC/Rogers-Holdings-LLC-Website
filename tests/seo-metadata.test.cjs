@@ -28,7 +28,7 @@ for(const file of ['index.html','services/index.html']){
  }
 }
 assert.match(read('index.html'),/rogers-holdings-form-field-site-and-sheet-share\.jpg/);
-console.log('PASS SEO metadata: 10 canonical sitemap pages, single headings, valid schema, unique titles, all fictional pages noindex, /examples/ crawlable for noindex.');
+console.log('PASS SEO metadata: canonical sitemap pages, single headings, valid schema, unique titles, all fictional pages noindex, /examples/ crawlable for noindex.');
 
 // Local service clarity on the existing canonical page, not a doorway-page clone.
 const website = read('website-creation/index.html');
@@ -49,3 +49,13 @@ const websiteGraph = JSON.parse(website.match(/<script type="application\/ld\+js
 assert.equal(websiteGraph.find(x => x['@type'] === 'WebPage').name, localTitle);
 assert.equal(websiteGraph.find(x => x['@type'] === 'WebPage').description, website.match(/<meta name="description" content="([^"]+)"/)[1]);
 console.log('PASS local web-design copy: aligned metadata, real project vs demo, remote reach, descriptive internal links and two starter options.');
+
+const apps=read('our-apps/index.html');
+for(const product of ['Check Ahead','Shelf Help']){
+ assert.ok(apps.includes('<h2>'+product+'</h2>'));
+ assert.ok(apps.includes('aria-label="Request '+product+' beta access by email"'));
+}
+assert.equal([...apps.matchAll(/href="mailto:briankeith@rogersholdingsllc.com\?subject=.*?%20beta%20access/g)].length,2);
+assert.doesNotMatch(apps,/<form\b|<iframe\b/);
+assert.match(read('index.html'),/href="\/our-apps\/">Explore both apps/);
+assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps in private beta/);

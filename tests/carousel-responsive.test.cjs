@@ -13,7 +13,11 @@ const region = html.match(/<section class="rh-selected"[\s\S]*?(?=<script>\n\(\(
 assert.ok(region, 'selected projects region');
 assert.doesNotMatch(region, /aria-roledescription="carousel"|<iframe|<form/);
 const images = [...region.matchAll(/<img ([^>]+)>/g)].map(m => m[1]);
-assert.equal(images.length, 3);
+const appImages = images.filter(img => img.includes('/assets/images/our-apps/'));
+assert.equal(images.length - appImages.length, 3, 'preserve all three existing project images');
+assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
+ 'check-icon.png', 'check-screen.jpg', 'shelf-icon.png', 'shelf-screen.jpg',
+], 'exactly two sample screens and two app icons');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
  const src = image.match(/\bsrc="([^"]+)"/)?.[1];
