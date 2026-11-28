@@ -12,6 +12,8 @@ export const PUBLIC_MANIFEST = Object.freeze([
   // Our Apps public beta showcase (sample screenshots only).
   'our-apps/index.html',
   'assets/css/our-apps.css',
+  'assets/images/our-apps/check-premium.jpg',
+  'assets/images/our-apps/shelf-premium.jpg',
   'assets/images/our-apps/check-icon.png',
   'assets/images/our-apps/check-screen.jpg',
   'assets/images/our-apps/shelf-icon.png',
