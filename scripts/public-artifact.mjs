@@ -9,6 +9,13 @@ export const PRODUCTION_ORIGIN = 'https://rogersholdingsllc.com';
 const MONOFORM = JSON.parse(fs.readFileSync(new URL('./monoform-demo-104.json', import.meta.url), 'utf8')).map(({file}) => 'our-work/monoform/demo/'+file);
 
 export const PUBLIC_MANIFEST = Object.freeze([
+  // Our Apps public beta showcase (sample screenshots only).
+  'our-apps/index.html',
+  'assets/css/our-apps.css',
+  'assets/images/our-apps/check-icon.png',
+  'assets/images/our-apps/check-screen.jpg',
+  'assets/images/our-apps/shelf-icon.png',
+  'assets/images/our-apps/shelf-screen.jpg',
   // Approved v68 visual release: explicit public assets/routes only.
   'about/index.html',
   'assets/css/core-brand-alignment.css',
