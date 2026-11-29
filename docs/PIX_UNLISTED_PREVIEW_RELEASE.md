@@ -9,3 +9,5 @@ Added the owner-supplied Carol Hampton portrait as a shoulder-up crop in Meet Ca
 Signature visual pass: refined editorial framing, redesigned the fitting-room gallery as one full-size story image with two detail panels, and gave Carol’s real photo a larger home. No price, scope, or visitor tracking was added.
 
 Mobile readability pass: let “From the hat to the heels.” wrap at actual spaces and give the shop action buttons at least 44 CSS pixels of touch height. The shared preview URL is unchanged.
+
+Replaced text arrow glyphs throughout the preview with matching decorative SVG arrows. Link labels and destinations are unchanged.
