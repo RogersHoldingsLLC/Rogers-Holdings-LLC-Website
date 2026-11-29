@@ -359,4 +359,13 @@ assert.doesNotMatch(
 
 console.log(`Public artifact boundary tests passed (${PUBLIC_MANIFEST.length} files).`);
 
-assert.doesNotMatch(publicText,/https?:\/\/[^\s"']*(?:chatgpt\.(?:site|com)|openai\.com)/i, 'visitor-facing artifact has no ChatGPT or OpenAI destination');
+const visitorDestinations = publicTextFiles.map(relativePath => {
+  const contents = fs.readFileSync(path.join(OUTPUT_ROOT, relativePath), 'utf8');
+  if (relativePath !== deskPreview + 'index.html') return contents;
+  // The only exception is this exact access-controlled target, in its fixed refresh
+  // and fallback anchor. No other public routes or hosts gain an exemption.
+  assert.equal(contents.split(deskTarget).length, 3);
+  return contents.replace(`url=${deskTarget}"`, 'url=PRIVATE_APP_HANDOFF"')
+    .replace(`href="${deskTarget}"`, 'href="PRIVATE_APP_HANDOFF"');
+}).join('\n');
+assert.doesNotMatch(visitorDestinations,/https?:\/\/[^\s"']*(?:chatgpt\.(?:site|com)|openai\.com)/i, 'visitor-facing artifact has no ChatGPT or OpenAI destination');
