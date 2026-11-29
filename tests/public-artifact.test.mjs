@@ -39,7 +39,7 @@ for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-app
   assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(doneToday));
 }
 const doneTodayHandoffs = {
-  'preview/done-today-job-desk/': null,
+  'preview/done-today-job-desk/': 'https://done-today-private.rogersholdingsllc.com/',
 };
 for (const [route, target] of Object.entries(doneTodayHandoffs)) {
   const html = fs.readFileSync(path.join(REPOSITORY_ROOT, route, 'index.html'), 'utf8');
