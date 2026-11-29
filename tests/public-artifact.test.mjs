@@ -384,10 +384,6 @@ console.log(`Public artifact boundary tests passed (${PUBLIC_MANIFEST.length} fi
 
 const visitorDestinations = publicTextFiles.map(relativePath => {
   const contents = fs.readFileSync(path.join(OUTPUT_ROOT, relativePath), 'utf8');
-  const handoff = Object.entries(doneTodayHandoffs).find(([route]) => relativePath === route + 'index.html');
-  if (!handoff) return contents;
-  const target = handoff[1];
-  assert.equal(contents.split(target).length, 2);
-  return contents.replace('href="' + target + '"', 'href="PRIVATE_APP_HANDOFF"');
+  return contents;
 }).join('\n');
 assert.doesNotMatch(visitorDestinations,/https?:\/\/[^\s"']*(?:chatgpt\.(?:site|com)|openai\.com)/i, 'visitor-facing artifact has no ChatGPT or OpenAI destination');
