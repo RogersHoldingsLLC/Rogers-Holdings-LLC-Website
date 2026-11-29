@@ -1,11 +1,11 @@
-# Done Today Job Desk branded handoff
+# Done Today private preview handoffs
 
-The existing GitHub Pages domain serves an unlisted, noindex handoff at
-`/preview/done-today-job-desk/` to the access-controlled Job Desk. The handoff
-is public and contains only its fixed app destination; it grants no privileges,
-contains no tracking or customer data, and is not in site navigation or sitemap.
-No spreadsheet redirect or Google file identifier is published. No DNS, hosting,
-or destination sharing settings were changed.
+Rogers Holdings has two unlisted preview link pages: `/preview/done-today/`
+and `/preview/done-today-job-desk/`. Each page has a distinct 1200 by 630
+share image and a single fixed link to a separately access-controlled preview.
+The link page itself is public; its text and cover show branding only, with
+no job records or uploads. The pages are noindex, omit navigation and sitemap
+links, and do not automatically redirect crawlers.
 
-Roll back by reverting this release and verifying that the route no longer
-resolves. This does not affect access to the independently hosted app.
+The private Google workbook is not linked from any public page. These pages
+do not grant access or change any destination permissions.
