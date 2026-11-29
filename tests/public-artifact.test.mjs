@@ -24,7 +24,19 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 473);
+assert.equal(PUBLIC_MANIFEST.length, 474);
+const deskPreview = 'preview/done-today-job-desk/';
+const deskTarget = 'https://done-today-job-desk.briankeithrogers8290.chatgpt.site/';
+const deskHtml = fs.readFileSync(path.join(REPOSITORY_ROOT, deskPreview, 'index.html'), 'utf8');
+assert.match(deskHtml, /<meta name="robots" content="noindex,nofollow,noarchive">/);
+assert.match(deskHtml, /<meta name="referrer" content="no-referrer">/);
+assert.ok(deskHtml.includes(`<meta http-equiv="refresh" content="0; url=${deskTarget}">`));
+assert.ok(deskHtml.includes(`<a rel="noreferrer" href="${deskTarget}">`));
+assert.doesNotMatch(deskHtml, /<script|<form|docs\.google\.com|drive\.google\.com/i);
+assert.ok(!PUBLIC_MANIFEST.some(entry => /done-today-job-tracker/i.test(entry)));
+for (const file of PUBLIC_MANIFEST.filter(entry => /\.(?:html|xml)$/i.test(entry) && !entry.startsWith(deskPreview))) {
+  assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(deskPreview), file);
+}
 const pixPreview = 'preview/pix-on-preston/';
 const pixHtml = fs.readFileSync(path.join(REPOSITORY_ROOT, pixPreview, 'index.html'), 'utf8');
 assert.match(pixHtml, /<meta name="robots" content="noindex,nofollow,noarchive">/);
