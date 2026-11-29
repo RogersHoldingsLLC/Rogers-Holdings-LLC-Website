@@ -12,6 +12,18 @@ export const PUBLIC_MANIFEST = Object.freeze([
   // Unlisted branded handoffs: public covers, no private records.
   'preview/done-today/index.html',
   'preview/done-today/share.jpg',
+  'preview/done-today/done-today-logo.jpg',
+  'preview/done-today/get-a-quote/index.html',
+  'preview/done-today/indoor-work.jpg',
+  'preview/done-today/moving-furniture.jpg',
+  'preview/done-today/our-work/index.html',
+  'preview/done-today/outdoor-work-480.jpg',
+  'preview/done-today/outdoor-work-640.jpg',
+  'preview/done-today/outdoor-work.jpg',
+  'preview/done-today/quote.js',
+  'preview/done-today/site.css',
+  'preview/done-today/tim-puckett.jpg',
+  'preview/done-today/yard-cleanup.jpg',
   'preview/done-today-job-desk/index.html',
   'preview/done-today-job-desk/share.jpg',
   // Owner-authorized unlisted Pix design preview; keep out of navigation and sitemap.

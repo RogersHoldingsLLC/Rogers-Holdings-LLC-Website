@@ -24,17 +24,29 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 477);
+assert.equal(PUBLIC_MANIFEST.length, 489);
+const doneToday = 'preview/done-today/';
+const doneTodayPages = ['index.html', 'our-work/index.html', 'get-a-quote/index.html'];
+for (const file of doneTodayPages) {
+  const html = fs.readFileSync(path.join(REPOSITORY_ROOT, doneToday, file), 'utf8');
+  assert.match(html, /noindex,nofollow,noarchive/);
+  assert.doesNotMatch(html, /chatgpt[.]site|chatgpt[.]com/i);
+  assert.match(html, /href="\/preview\/done-today\/get-a-quote\//);
+  assert.match(html, /Unofficial website concept/);
+}
+assert.match(fs.readFileSync(path.join(REPOSITORY_ROOT, doneToday, 'index.html'), 'utf8'), /share[.]jpg[?]v=3/);
+for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-apps/index.html']) {
+  assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(doneToday));
+}
 const doneTodayHandoffs = {
-  'preview/done-today/': 'https://done-today-estimate-concept.briankeithrogers8290.chatgpt.site/',
-  'preview/done-today-job-desk/': 'https://done-today-job-desk.briankeithrogers8290.chatgpt.site/',
+  'preview/done-today-job-desk/': null,
 };
 for (const [route, target] of Object.entries(doneTodayHandoffs)) {
   const html = fs.readFileSync(path.join(REPOSITORY_ROOT, route, 'index.html'), 'utf8');
   assert.ok(html.includes('<meta name="robots" content="noindex,nofollow,noarchive">'));
   assert.ok(html.includes('<meta name="referrer" content="no-referrer">'));
-  assert.equal(html.split(target).length, 2, 'One fixed link to the private preview');
-  assert.ok(html.includes('<a class="go" rel="noreferrer" href="' + target + '">'));
+  assert.doesNotMatch(html, /chatgpt[.]site|chatgpt[.]com/i);
+  if (target) assert.ok(html.includes('<a class="go" rel="noreferrer" href="' + target + '">'));
   assert.ok(html.includes('property="og:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=3"'));
   assert.ok(html.includes('name="twitter:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=3"'));
   assert.doesNotMatch(html, /<script|<form|http-equiv|docs[.]google[.]com|drive[.]google[.]com/i);
@@ -372,10 +384,6 @@ console.log(`Public artifact boundary tests passed (${PUBLIC_MANIFEST.length} fi
 
 const visitorDestinations = publicTextFiles.map(relativePath => {
   const contents = fs.readFileSync(path.join(OUTPUT_ROOT, relativePath), 'utf8');
-  const handoff = Object.entries(doneTodayHandoffs).find(([route]) => relativePath === route + 'index.html');
-  if (!handoff) return contents;
-  const target = handoff[1];
-  assert.equal(contents.split(target).length, 2);
-  return contents.replace('href="' + target + '"', 'href="PRIVATE_APP_HANDOFF"');
+  return contents;
 }).join('\n');
 assert.doesNotMatch(visitorDestinations,/https?:\/\/[^\s"']*(?:chatgpt\.(?:site|com)|openai\.com)/i, 'visitor-facing artifact has no ChatGPT or OpenAI destination');
