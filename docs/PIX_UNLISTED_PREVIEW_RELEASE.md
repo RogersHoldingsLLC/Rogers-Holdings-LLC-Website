@@ -5,3 +5,5 @@ Owner directed publication on the existing Rogers Holdings domain without a sign
 The cleaner /preview/pix-on-preston/ route has the same noindex policy. The original suffixed URL redirects there so previous links still work. The final two older lookbook photos were replaced with two new illustrative images matched to the shop references.
 
 Added the owner-supplied Carol Hampton portrait as a shoulder-up crop in Meet Carol. Only the cropped image is published; the original is not part of the repository or build.
+
+Signature visual pass: refined editorial framing, redesigned the fitting-room gallery as one full-size story image with two detail panels, and gave Carol’s real photo a larger home. No price, scope, or visitor tracking was added.
