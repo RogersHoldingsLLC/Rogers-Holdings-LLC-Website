@@ -9,6 +9,11 @@ export const PRODUCTION_ORIGIN = 'https://rogersholdingsllc.com';
 const MONOFORM = JSON.parse(fs.readFileSync(new URL('./monoform-demo-104.json', import.meta.url), 'utf8')).map(({file}) => 'our-work/monoform/demo/'+file);
 
 export const PUBLIC_MANIFEST = Object.freeze([
+  // Unlisted branded handoffs: public covers, no private records.
+  'preview/done-today/index.html',
+  'preview/done-today/share.jpg',
+  'preview/done-today-job-desk/index.html',
+  'preview/done-today-job-desk/share.jpg',
   // Owner-authorized unlisted Pix design preview; keep out of navigation and sitemap.
   'preview/pix-on-preston/dress-shoes.jpg',
   'preview/pix-on-preston/fascinators.jpg',
