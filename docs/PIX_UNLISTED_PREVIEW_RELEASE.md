@@ -3,3 +3,5 @@
 Owner directed publication on the existing Rogers Holdings domain without a sign-in gate. The fixed preview path is not in the navigation or sitemap and carries noindex, nofollow, and noarchive. This is not access control. Anybody with the URL can open it. No DNS, hosting settings, existing page, product catalog, or checkout was changed. Generated scenes are clearly described in the footer as editorial illustrations, not documentary photos or stock. Roll back by reverting this release commit and verifying that the preview route no longer resolves.
 
 The cleaner /preview/pix-on-preston/ route has the same noindex policy. The original suffixed URL redirects there so previous links still work. The final two older lookbook photos were replaced with two new illustrative images matched to the shop references.
+
+Added the owner-supplied Carol Hampton portrait as a shoulder-up crop in Meet Carol. Only the cropped image is published; the original is not part of the repository or build.

@@ -24,16 +24,17 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 472);
+assert.equal(PUBLIC_MANIFEST.length, 473);
 const pixPreview = 'preview/pix-on-preston/';
 const pixHtml = fs.readFileSync(path.join(REPOSITORY_ROOT, pixPreview, 'index.html'), 'utf8');
 assert.match(pixHtml, /<meta name="robots" content="noindex,nofollow,noarchive">/);
 assert.match(pixHtml, /Editorial scenes are illustrative/);
+assert.match(pixHtml, /src="\.\/carol-hampton\.jpg" alt="Carol Hampton outside Pix on Preston"/);
 const oldPix = fs.readFileSync(path.join(REPOSITORY_ROOT, 'preview/pix-on-preston-k6m4/index.html'), 'utf8');
 assert.match(oldPix, /noindex,nofollow,noarchive/);
 assert.ok(oldPix.includes('url=/preview/pix-on-preston/'));
 
-assert.equal(PUBLIC_MANIFEST.filter((entry) => entry.startsWith(pixPreview)).length, 9);
+assert.equal(PUBLIC_MANIFEST.filter((entry) => entry.startsWith(pixPreview)).length, 10);
 for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-apps/index.html']) {
   assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(pixPreview));
 }
