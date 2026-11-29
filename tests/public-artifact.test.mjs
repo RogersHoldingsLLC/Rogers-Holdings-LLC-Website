@@ -24,7 +24,15 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 462);
+assert.equal(PUBLIC_MANIFEST.length, 471);
+const pixPreview = 'preview/pix-on-preston-k6m4/';
+const pixHtml = fs.readFileSync(path.join(REPOSITORY_ROOT, pixPreview, 'index.html'), 'utf8');
+assert.match(pixHtml, /<meta name="robots" content="noindex,nofollow,noarchive">/);
+assert.match(pixHtml, /Editorial scenes are illustrative/);
+assert.equal(PUBLIC_MANIFEST.filter((entry) => entry.startsWith(pixPreview)).length, 9);
+for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-apps/index.html']) {
+  assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(pixPreview));
+}
 const publicWorkbookHashes = Object.freeze({
   'portfolio/downloads/benchline-job-capacity.xlsx': '6c68484236bd30c9e832519a863792d7aa3eb1b4a0724731e9f184ca4e07bfd0',
   'portfolio/downloads/clockwise-staffing-coverage.xlsx': '2edfa45d934516aab6298d283deb1fc6218b748a417ae39b6b2b7e10bd630415',
