@@ -53,7 +53,9 @@ assert.match(oldPix, /noindex,nofollow,noarchive/);
 assert.ok(oldPix.includes('url=/preview/pix-on-preston/?view=top'));
 assert.ok(pixHtml.includes("history.scrollRestoration = 'manual'"));
 assert.ok(pixHtml.includes("get('view') === 'top'"));
-assert.ok(pixHtml.includes('href="#lookbook"') && pixHtml.includes('href="#visit"'));
+assert.ok(pixHtml.includes('href="#derby-lookbook"') && pixHtml.includes('id="derby-lookbook"') && pixHtml.includes('href="#visit"'));
+assert.ok(!pixHtml.includes('id="lookbook"') && !pixHtml.includes('href="#lookbook"'));
+assert.ok(pixHtml.includes("location.hash === '#lookbook'"));
 
 assert.equal(PUBLIC_MANIFEST.filter((entry) => entry.startsWith(pixPreview)).length, 10);
 for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-apps/index.html']) {
