@@ -15,6 +15,7 @@ export const PUBLIC_MANIFEST = Object.freeze([
   'preview/pix-on-preston/feathered-look.jpg',
   'preview/pix-on-preston/hat-try-on.jpg',
   'preview/pix-on-preston/index.html',
+  'preview/pix-on-preston/carol-hampton.jpg',
   'preview/pix-on-preston-k6m4/index.html',
   'preview/pix-on-preston/shop-display.jpg',
   'preview/pix-on-preston/soft-pink.jpg',
