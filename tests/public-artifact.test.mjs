@@ -50,7 +50,10 @@ assert.match(pixHtml, /Editorial scenes are illustrative/);
 assert.match(pixHtml, /src="\.\/carol-hampton\.jpg" alt="Carol Hampton outside Pix on Preston"/);
 const oldPix = fs.readFileSync(path.join(REPOSITORY_ROOT, 'preview/pix-on-preston-k6m4/index.html'), 'utf8');
 assert.match(oldPix, /noindex,nofollow,noarchive/);
-assert.ok(oldPix.includes('url=/preview/pix-on-preston/'));
+assert.ok(oldPix.includes('url=/preview/pix-on-preston/?view=top'));
+assert.ok(pixHtml.includes("history.scrollRestoration = 'manual'"));
+assert.ok(pixHtml.includes("get('view') === 'top'"));
+assert.ok(pixHtml.includes('href="#lookbook"') && pixHtml.includes('href="#visit"'));
 
 assert.equal(PUBLIC_MANIFEST.filter((entry) => entry.startsWith(pixPreview)).length, 10);
 for (const file of ['index.html', 'sitemap.xml', 'our-work/index.html', 'our-apps/index.html']) {
