@@ -7,3 +7,5 @@ The cleaner /preview/pix-on-preston/ route has the same noindex policy. The orig
 Added the owner-supplied Carol Hampton portrait as a shoulder-up crop in Meet Carol. Only the cropped image is published; the original is not part of the repository or build.
 
 Signature visual pass: refined editorial framing, redesigned the fitting-room gallery as one full-size story image with two detail panels, and gave Carol’s real photo a larger home. No price, scope, or visitor tracking was added.
+
+Mobile readability pass: let “From the hat to the heels.” wrap at actual spaces and give the shop action buttons at least 44 CSS pixels of touch height. The shared preview URL is unchanged.
