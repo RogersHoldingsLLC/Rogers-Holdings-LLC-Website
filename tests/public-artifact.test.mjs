@@ -35,8 +35,8 @@ for (const [route, target] of Object.entries(doneTodayHandoffs)) {
   assert.ok(html.includes('<meta name="referrer" content="no-referrer">'));
   assert.equal(html.split(target).length, 2, 'One fixed link to the private preview');
   assert.ok(html.includes('<a class="go" rel="noreferrer" href="' + target + '">'));
-  assert.ok(html.includes('property="og:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=2"'));
-  assert.ok(html.includes('name="twitter:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=2"'));
+  assert.ok(html.includes('property="og:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=3"'));
+  assert.ok(html.includes('name="twitter:image" content="https://rogersholdingsllc.com/' + route + 'share.jpg?v=3"'));
   assert.doesNotMatch(html, /<script|<form|http-equiv|docs[.]google[.]com|drive[.]google[.]com/i);
   for (const file of PUBLIC_MANIFEST.filter(entry => /[.](?:html|xml)$/i.test(entry) && !entry.startsWith(route))) {
     assert.ok(!fs.readFileSync(path.join(REPOSITORY_ROOT, file), 'utf8').includes(route), file);
