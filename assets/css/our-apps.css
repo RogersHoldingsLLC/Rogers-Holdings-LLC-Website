@@ -71,7 +71,7 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 
 /* Keep the small Vault spotlight and the client heading in the same system as the main app cards. */
 .gallery-home .rh-client-heading{container-type:inline-size}
-.gallery-home .rh-client-heading h2{margin:0;color:#fff1d5;font-family:inherit;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
+.gallery-home .rh-client-heading h2{margin:0;color:#fff1d5;font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
 .rh-app-spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(14px,4cqi,43px);align-items:center;margin-top:18px;padding:clamp(15px,4cqi,32px);background:linear-gradient(117deg,#38595028,transparent 62%),repeating-linear-gradient(123deg,#c4ead912 0 1px,transparent 1px 12px) left bottom/33% 100% no-repeat,#181a18;border:1px solid #aba48255;border-radius:20px;box-shadow:0 15px 30px #0004}
 .rh-app-spotlight-copy,.rh-app-spotlight-image{min-width:0}
 .rh-app-spotlight-copy h3{font-size:clamp(24px,4cqi,36px);font-weight:730;line-height:1.07;letter-spacing:-.045em;color:#fff1d5;margin:5px 0 9px}
