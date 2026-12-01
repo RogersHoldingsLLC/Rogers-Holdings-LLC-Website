@@ -51,11 +51,11 @@ assert.equal(websiteGraph.find(x => x['@type'] === 'WebPage').description, websi
 console.log('PASS local web-design copy: aligned metadata, real project vs demo, remote reach, descriptive internal links and two starter options.');
 
 const apps=read('our-apps/index.html');
-for(const product of ['Check Ahead','Shelf Help']){
+for(const product of ['Check Ahead','Shelf Help','Live Sales Organizer']){
  assert.ok(apps.includes('<h2>'+product+'</h2>'));
  assert.ok(apps.includes('aria-label="Request '+product+' beta access by email"'));
 }
-assert.equal([...apps.matchAll(/href="mailto:briankeith@rogersholdingsllc.com\?subject=.*?%20beta%20access/g)].length,2);
+assert.equal([...apps.matchAll(/href="mailto:briankeith@rogersholdingsllc.com\?subject=.*?%20beta%20access/g)].length,3);
 assert.doesNotMatch(apps,/<form\b|<iframe\b/);
 assert.match(read('index.html'),/href="\/our-apps\/">Explore all apps/);
 assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps in private beta/);
@@ -63,7 +63,9 @@ assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps i
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
   assert.equal([...html.matchAll(/<article class="rh-app-card/g)].length,3);
-  assert.match(html, /Public preview · Seller signup closed/);
+  assert.match(html, /Public preview · Beta by invitation/);
+  assert.ok(html.includes('mailto:briankeith@rogersholdingsllc.com?subject=Live%20Sales%20Organizer%20beta%20access'));
+  assert.match(html, /Request Live Sales Organizer beta access by email/);
   assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
   assert.match(html, /src="\/assets\/images\/our-apps\/lso-mobile-showcase\.svg"/);
   assert.doesNotMatch(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/seller/);
