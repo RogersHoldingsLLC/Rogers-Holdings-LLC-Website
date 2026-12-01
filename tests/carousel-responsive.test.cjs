@@ -11,6 +11,8 @@ assert.match(css, /@media\(prefers-contrast:more\)/);
 
 const region = html.match(/<section class="rh-selected"[\s\S]*?(?=<script>\n\(\(\) => \{\n  const legacy)/)?.[0];
 assert.ok(region, 'selected projects region');
+assert.ok(region.indexOf('id="our-apps"')>0 && region.indexOf('id="our-apps"')<region.indexOf('class="rh-visitor"'), 'Our Apps lead the homepage work section');
+assert.ok(region.indexOf('class="rh-visitor"')<region.indexOf('class="rh-client-workbook"'), 'Eastland still leads client work');
 assert.doesNotMatch(region, /aria-roledescription="carousel"|<iframe|<form/);
 const images = [...region.matchAll(/<img ([^>]+)>/g)].map(m => m[1]);
 const lsoAssets = [
