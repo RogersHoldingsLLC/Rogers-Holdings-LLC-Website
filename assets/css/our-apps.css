@@ -62,8 +62,9 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 
 /* Keep the artwork and app marks untouched; finish only the lower-left body of the cards. */
 .rh-apps .rh-app-copy{
- background-image:radial-gradient(ellipse at 0 110%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 57%),
- linear-gradient(42deg,transparent 6%,color-mix(in srgb,var(--accent) 16%,transparent) 6.2%,transparent 7%,transparent 15%,color-mix(in srgb,var(--accent) 11%,transparent) 15.2%,transparent 16%);
+ background-image:radial-gradient(ellipse at 0 108%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 50%),
+ linear-gradient(41deg,transparent 8%,#09080650 8.35%,color-mix(in srgb,var(--accent) 20%,transparent) 18.4%,color-mix(in srgb,var(--accent) 29%,transparent) 18.8%,transparent 20%),
+ linear-gradient(41deg,transparent 26%,color-mix(in srgb,var(--accent) 16%,transparent) 26.5%,transparent 27%);
  background-position:left bottom;background-size:78% 55%;background-repeat:no-repeat;
 }
 @media(prefers-contrast:more){.rh-apps .rh-app-copy{background-image:none}}
