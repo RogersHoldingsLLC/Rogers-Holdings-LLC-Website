@@ -57,5 +57,14 @@ for(const product of ['Check Ahead','Shelf Help']){
 }
 assert.equal([...apps.matchAll(/href="mailto:briankeith@rogersholdingsllc.com\?subject=.*?%20beta%20access/g)].length,2);
 assert.doesNotMatch(apps,/<form\b|<iframe\b/);
-assert.match(read('index.html'),/href="\/our-apps\/">Explore both apps/);
+assert.match(read('index.html'),/href="\/our-apps\/">Explore all apps/);
 assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps in private beta/);
+
+for (const page of ['index.html','our-apps/index.html']) {
+  const html=read(page);
+  assert.equal([...html.matchAll(/<article class="rh-app-card/g)].length,3);
+  assert.match(html, /Public preview · Seller signup closed/);
+  assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
+  assert.match(html, /src="https:\/\/lso\.rogersholdingsllc\.com\/assets\/live-sales-share-rogers-holdings\.jpg"/);
+  assert.doesNotMatch(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/seller/);
+}
