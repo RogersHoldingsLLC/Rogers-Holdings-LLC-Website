@@ -62,7 +62,13 @@ assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps i
 
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
-  assert.equal([...html.matchAll(/<article class="rh-app-card/g)].length,3);
+  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso)"/g)].length,3);
+  const vault=html.match(/<article class="rh-app-card rh-app-spotlight"[\s\S]*?<\/article>/);
+  if(page==='index.html'){
+    assert.ok(vault);
+    assert.match(vault[0],/Not open for signup yet/);
+    assert.doesNotMatch(vault[0],/\bhref=|<form\b/);
+  }else assert.equal(vault,null);
   assert.match(html, /Public preview · Seller signup closed/);
   assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
   assert.match(html, /src="\/assets\/images\/our-apps\/lso-mobile-showcase\.svg"/);
