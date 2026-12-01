@@ -24,7 +24,7 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 489);
+assert.equal(PUBLIC_MANIFEST.length, 490);
 const doneToday = 'preview/done-today/';
 const doneTodayPages = ['index.html', 'our-work/index.html', 'get-a-quote/index.html'];
 for (const file of doneTodayPages) {
