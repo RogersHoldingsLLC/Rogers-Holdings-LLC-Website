@@ -42,6 +42,7 @@ export const PUBLIC_MANIFEST = Object.freeze([
   'our-apps/index.html',
   'assets/css/our-apps.css',
   'assets/images/our-apps/check-premium.jpg',
+  'assets/images/our-apps/lso-mobile-showcase.svg',
   'assets/images/our-apps/shelf-premium.jpg',
   'assets/images/our-apps/check-icon.png',
   'assets/images/our-apps/check-screen.jpg',
