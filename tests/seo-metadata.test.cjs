@@ -65,6 +65,9 @@ for (const page of ['index.html','our-apps/index.html']) {
   assert.equal([...html.matchAll(/<article class="rh-app-card/g)].length,3);
   assert.match(html, /Public preview · Seller signup closed/);
   assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
-  assert.match(html, /src="https:\/\/lso\.rogersholdingsllc\.com\/assets\/live-sales-share-rogers-holdings\.jpg"/);
+  assert.match(html, /src="\/assets\/images\/our-apps\/lso-mobile-showcase\.svg"/);
   assert.doesNotMatch(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/seller/);
 }
+
+assert.match(read('about/index.html'), /id="about-step-legibility"/);
+assert.match(read('about/index.html'), /\.about-steps p\{color:#efe3d0/);

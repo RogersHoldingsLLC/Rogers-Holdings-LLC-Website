@@ -14,7 +14,6 @@ assert.ok(region, 'selected projects region');
 assert.doesNotMatch(region, /aria-roledescription="carousel"|<iframe|<form/);
 const images = [...region.matchAll(/<img ([^>]+)>/g)].map(m => m[1]);
 const lsoAssets = [
- 'https://lso.rogersholdingsllc.com/assets/live-sales-share-rogers-holdings.jpg',
  'https://lso.rogersholdingsllc.com/assets/live-sales-organizer-on-air-touch.png',
 ];
 const appImages = images.filter(img => img.includes('/assets/images/our-apps/'));
@@ -22,8 +21,8 @@ const lsoImages=images.filter(img => /src="https:\/\/lso\.rogersholdingsllc\.com
 assert.deepEqual(lsoImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),lsoAssets);
 assert.equal(images.length - appImages.length - lsoImages.length, 3, 'preserve all three existing project images');
 assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
- 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png',
-], 'exactly two sample screens and two app icons');
+ 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg',
+], 'local product screenshots and icons in intended order');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
  const src = image.match(/\bsrc="([^"]+)"/)?.[1];
