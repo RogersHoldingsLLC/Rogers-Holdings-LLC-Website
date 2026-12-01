@@ -568,19 +568,19 @@ main.gallery-home.rh-graphite{--ink:#faf5eb;--muted:#e7e0d3;--gallery-wall:#2c2d
  .rh-graphite.gallery-home .hero--dimensional::before{display:none}
 }
 
-/* One honed-slate stock: identical grain scale, lighting, and finish on every card. */
+/* A clean graphite plate with two quiet brass registration lines. */
 .rh-graphite{
- --slate-stock:linear-gradient(166deg,#363638a3 0%,#38383ab0 40%,#262629b5 100%),
-    url("/assets/images/brand/graphite-slate.svg"),linear-gradient(145deg,#4a4845,#363639 76%);
+ --slate-stock:linear-gradient(142deg,transparent 75%,#d9b57726 75.08%,transparent 75.38%,transparent 80%,#d9b57715 80.09%,transparent 80.39%),
+    radial-gradient(ellipse at 84% 0%,#b99a6320,transparent 58%),linear-gradient(145deg,#373532,#242529 76%);
 }
 .rh-graphite.gallery-home .hero--dimensional .rh-blend-hero-card,
 .rh-graphite.gallery-home .rh-visitor,
 .rh-graphite .rh-more-work .rh-project-card:is(.rh-project-card--monoform,.rh-project-card--form-field),
 .rh-graphite.gallery-home .contact .rh-contact-panel{
  background-image:var(--slate-stock)!important;
- background-blend-mode:normal,soft-light,normal;
- background-size:auto,460px 290px,auto;
- background-position:0 0,center top,0 0;
+ background-blend-mode:normal;
+ background-size:cover;
+ background-position:center;
 }
 .rh-graphite .rh-project-card{--card-light:#ccaa76}
 .rh-graphite .rh-project-card .rh-selected-label::after{
@@ -594,9 +594,9 @@ main.gallery-home.rh-graphite{--ink:#faf5eb;--muted:#e7e0d3;--gallery-wall:#2c2d
  .rh-graphite.gallery-home .contact .rh-contact-panel{background:#292a2e!important}
 }
 
-/* Override the hero's earlier non-repeating engraving layer. Slate tiles seamlessly. */
+/* Keep the hero’s pass aligned with the other card surfaces. */
 .rh-graphite.gallery-home .hero--dimensional .rh-blend-hero-card{
- background-repeat:no-repeat,repeat,no-repeat;
+ background-repeat:no-repeat;
 }
 
 /* Keep the two true screenshots in one frame treatment, showing navigation. */
