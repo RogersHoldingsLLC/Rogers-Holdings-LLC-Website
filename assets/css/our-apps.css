@@ -79,6 +79,6 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-app-spotlight-copy .rh-app-spotlight-status{color:#aadfd1;letter-spacing:.14em;font-size:.69rem;font-weight:750;text-transform:uppercase}
 .rh-app-spotlight-copy .rh-app-spotlight-note{color:#c4bba8;font-size:.83rem;margin-top:11px}
 .rh-app-spotlight-image{margin:0}
-.rh-app-spotlight-image img{display:block;width:100%;height:auto;aspect-ratio:2.15;object-fit:cover;object-position:50% top;border:1px solid #80b2a25c;border-radius:12px;box-shadow:0 7px 24px #0007}
+.rh-app-spotlight-image img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;object-position:center;border:1px solid #80b2a25c;border-radius:12px;box-shadow:0 7px 24px #0007}
 .rh-app-spotlight-image figcaption{font-size:.7rem;color:#c8beb0;text-align:right;margin-top:5px}
 @container (max-width:530px){.rh-app-spotlight{grid-template-columns:minmax(0,1fr);gap:14px}}
