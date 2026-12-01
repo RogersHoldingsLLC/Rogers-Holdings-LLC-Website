@@ -25,8 +25,7 @@ function artifactHashes() {
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
 assert.equal(PUBLIC_MANIFEST.length, 491);
-assert.ok(PUBLIC_MANIFEST.includes('portfolio-assets/rogers-family-vault/01-dashboard.png'));
-assert.equal(PUBLIC_MANIFEST.filter(file=>file.startsWith('portfolio-assets/rogers-family-vault/')).length, 1);
+assert.ok(PUBLIC_MANIFEST.includes('assets/images/our-apps/vault-dashboard-demo.svg'));
 const doneToday = 'preview/done-today/';
 const doneTodayPages = ['index.html', 'our-work/index.html', 'get-a-quote/index.html'];
 for (const file of doneTodayPages) {
