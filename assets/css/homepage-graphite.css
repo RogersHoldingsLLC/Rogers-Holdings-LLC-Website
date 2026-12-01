@@ -568,10 +568,13 @@ main.gallery-home.rh-graphite{--ink:#faf5eb;--muted:#e7e0d3;--gallery-wall:#2c2d
  .rh-graphite.gallery-home .hero--dimensional::before{display:none}
 }
 
-/* A clean graphite plate with two quiet brass registration lines. */
+/* Left-hand card finish: a warm bevel fading to plain graphite. Top/logo stays clear. */
 .rh-graphite{
- --slate-stock:linear-gradient(142deg,transparent 75%,#d9b57726 75.08%,transparent 75.38%,transparent 80%,#d9b57715 80.09%,transparent 80.39%),
-    radial-gradient(ellipse at 84% 0%,#b99a6320,transparent 58%),linear-gradient(145deg,#373532,#242529 76%);
+ --slate-stock:linear-gradient(104deg,transparent 6%,#29282a 65%),
+    linear-gradient(180deg,#29282a 7%,#29282a 31%,transparent 86%),
+    radial-gradient(ellipse at 0% 100%,#86643c59,transparent 64%),
+    linear-gradient(47deg,transparent 12%,#d5a76a39 12.15%,#704e3027 17%,transparent 31%,#d5a76a28 31.15%,transparent 32%),
+    linear-gradient(142deg,#35322e,#29282a 77%);
 }
 .rh-graphite.gallery-home .hero--dimensional .rh-blend-hero-card,
 .rh-graphite.gallery-home .rh-visitor,
