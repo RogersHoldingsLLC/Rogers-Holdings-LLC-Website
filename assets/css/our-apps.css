@@ -54,3 +54,8 @@
 body.rh-apps-page #main-content{background:#181a1d;color:#f5eddb}
 body.rh-apps-page > .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
+
+/* Keep all three products together on wide screens; preserve single-column phone cards. */
+.rh-app-lso{background:radial-gradient(ellipse at 100% 12%,#72513161,transparent 73%),#24201b;border-color:#d1a36361;--accent:#f0ca8c}
+@container(min-width:900px){.rh-apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rh-apps .rh-app-copy :is(h2,h4){font-size:clamp(22px,2.65cqi,31px)}}
+@container(min-width:781px) and (max-width:899px){.rh-apps .rh-app-lso{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.rh-apps .rh-app-lso .rh-app-figure{border-bottom:0;border-right:1px solid #d2b47c50}}
