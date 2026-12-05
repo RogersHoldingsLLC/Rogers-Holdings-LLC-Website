@@ -23,7 +23,7 @@ const lsoImages=images.filter(img => /src="https:\/\/lso\.rogersholdingsllc\.com
 assert.deepEqual(lsoImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),lsoAssets);
 assert.equal(images.length - appImages.length - lsoImages.length, 3, 'preserve all three existing project images');
 assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
- 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'vault-dashboard-demo.svg',
+ 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png', 'vault-dashboard-demo.svg',
 ], 'local product screenshots and icons in intended order');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
