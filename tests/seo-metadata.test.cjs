@@ -62,7 +62,11 @@ assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps i
 
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
-  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso)"/g)].length,3);
+  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray)"/g)].length,4);
+  const pray=html.match(/<article class="rh-app-card rh-app-pray"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(pray);
+  assert.match(pray,/href="https:\/\/pray\.rogersholdingsllc\.com\/" aria-label="Open Pray Awhile"/);
+  assert.match(pray,/Free · Public beta/);
   const vault=html.match(/<article class="rh-app-card rh-app-spotlight"[\s\S]*?<\/article>/);
   if(page==='index.html'){
     assert.ok(vault);
