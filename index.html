@@ -1332,6 +1332,28 @@ main.gallery-home{background:radial-gradient(ellipse 100% 22rem at 44% 14%,#2a30
         <address><a href="mailto:briankeith@rogersholdingsllc.com">briankeith@rogersholdingsllc.com</a><a href="tel:+18594044351">859-404-4351</a></address>
       </div>
     </div>
+    <details id="lo-fi" style="margin:0 0 1rem;color:inherit;">
+      <summary style="cursor:pointer;width:fit-content;">Lo‑Fi station <span style="opacity:.75;">· Apple Music</span></summary>
+      <div style="margin-top:.75rem;width:100%;max-width:660px;">
+        <template data-lo-fi-player>
+          <iframe title="Apple Music Lo-Fi Station" width="660" height="450"
+            style="display:block;width:100%;max-width:660px;border:0;background:transparent;"
+            allow="autoplay 'none'; encrypted-media *;" referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation"
+            src="https://embed.music.apple.com/us/station/lo-fi-station/ra.1569482000"></iframe>
+        </template>
+        <a href="https://music.apple.com/us/station/lo-fi-station/ra.1569482000" target="_blank" rel="noopener noreferrer">Open in Apple Music ↗</a>
+      </div>
+    </details>
+    <script>
+      (() => {
+        const station = document.getElementById('lo-fi');
+        const player = station.querySelector('[data-lo-fi-player]');
+        station.addEventListener('toggle', () => {
+          if (station.open && !station.querySelector('iframe')) player.before(player.content.cloneNode(true));
+        });
+      })();
+    </script>
     <div class="rh-footer-bottom"><span>© <span data-current-year>2026</span> Rogers Holdings LLC</span><span>Privately held · Family operated</span></div>
   </div>
 </footer>
