@@ -282,6 +282,7 @@ export const PUBLIC_MANIFEST = Object.freeze([
   'assets/images/our-work/missy-workbook-redacted.png',
   'assets/images/our-work/missy-dashboard-redacted.png',
   'assets/images/social/rogers-holdings-home-share.jpg',
+  'assets/images/social/rogers-holdings-universal-share-v1.jpg',
   'assets/images/social/rogers-holdings-work-together-share.jpg',
   'assets/images/social/rogers-holdings-make-work-easier-share.jpg',
   'assets/images/social/rogers-holdings-eastland-website-share.jpg',

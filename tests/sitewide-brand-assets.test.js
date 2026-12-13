@@ -53,15 +53,31 @@ for (const page of marketablePages) {
   assert.match(page, /<meta name="twitter:image" content="https:\/\/rogersholdingsllc\.com\/assets\/images\/social\//);
   assert.match(page, /<meta name="twitter:image:alt" content="[^"]+">/);
 }
-for (const [page, asset] of [[homepage, 'rogers-holdings-form-field-site-and-sheet-share.jpg'], [webCreation, 'rogers-holdings-eastland-website-share.jpg']]) {
-  const expected = 'https://rogersholdingsllc.com/assets/images/social/' + asset;
-  for (const [attr, tag] of [['property','og:image'], ['property','og:image:secure_url'], ['name','twitter:image']]) {
-    assert.ok(page.includes(`<meta ${attr}="${tag}" content="${expected}">`));
+const sharedImageAsset = 'assets/images/social/rogers-holdings-universal-share-v1.jpg';
+const sharedImageUrl = 'https://rogersholdingsllc.com/' + sharedImageAsset;
+const sharedImageAlt = 'Rogers Holdings LLC: Let’s make work easier. Websites, spreadsheets, and custom web apps.';
+for (const route of ["index.html","services/index.html","our-work/index.html","about/index.html","our-apps/index.html","website-creation/index.html","spreadsheet-repair/index.html","business-snapshot/index.html","packages/index.html"]) {
+  const page = read(route);
+  for (const [attr, tag, value] of [
+    ['property', 'og:image', sharedImageUrl],
+    ['property', 'og:image:secure_url', sharedImageUrl],
+    ['property', 'og:image:type', 'image/jpeg'],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', sharedImageAlt],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:image', sharedImageUrl],
+    ['name', 'twitter:image:alt', sharedImageAlt],
+  ]) {
+    assert.equal(page.split(`<meta ${attr}="${tag}"`).length, 2, `${route} must define one ${tag}`);
+    assert.ok(page.includes(`<meta ${attr}="${tag}" content="${value}">`), `${route} ${tag}`);
   }
 }
-assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-form-field-site-and-sheet-share.jpg'))).digest('hex'), '0a4fd65cc9234f251993ec1c1c6fd8153b1d6d5d9db7e335af498fcfdb43ed80', 'exact owner-approved homepage share artwork');
-assert.match(homepage, /Let’s make work easier\. Form \/ Field example website and matching green and cream quote follow-up workbook\./);
-assert.match(snapshot, /business-snapshot-share\.jpg/);
+assert.equal(organization.image.url, sharedImageUrl);
+assert.equal(jsonLd['@graph'].find((entry) => entry['@type'] === 'WebPage').primaryImageOfPage.url, sharedImageUrl);
+assert.equal(snapshotJsonLd['@graph'].find((entry) => entry['@type'] === 'WebPage').primaryImageOfPage.url, sharedImageUrl);
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, sharedImageAsset))).digest('hex'), '1b7741cd0aa2ec96cd3d0a5757ffc03c0475d9a3e3f8aa7472e5328e6cfe23e6', 'exact owner-approved universal artwork');
+assert.match(privacy, /<meta property="og:image" content="https:\/\/rogersholdingsllc\.com\/assets\/images\/social\/rogers-holdings-home-share\.jpg">/);
 assert.doesNotMatch(homepage + snapshot + brian + privacy + repair, /brand-card\.jpeg/);
 
 for (const page of [homepage, snapshot, brian, privacy, repair]) {
@@ -98,6 +114,8 @@ function jpegDimensions(relativePath) {
   throw new Error(`JPEG dimensions not found: ${relativePath}`);
 }
 
+assert.deepEqual(jpegDimensions(sharedImageAsset), { width: 1200, height: 630 });
+assert.ok(fs.statSync(path.join(ROOT, sharedImageAsset)).size < 500_000, 'universal share art stays under 500 KB');
 assert.deepEqual(pngDimensions('favicon.png'), { width: 64, height: 64 });
 assert.deepEqual(pngDimensions('apple-touch-icon.png'), { width: 180, height: 180 });
 for (const asset of [

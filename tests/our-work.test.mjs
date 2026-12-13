@@ -52,7 +52,7 @@ for(const key of ['howl-and-timber','cortez-capital','captured-by-karmen']) {
 for(const [,closed]of work.matchAll(/(<details(?![^>]*\bopen\b)[^>]*>[\s\S]*?<\/details>)/g))assert.doesNotMatch(closed,/class="website-example-card/,'example links must not be hidden in closed details');
 assert.ok(PUBLIC_MANIFEST.includes('assets/images/social/website-creation-examples-share.jpg'));
 assert.ok(PUBLIC_MANIFEST.includes('assets/images/social/rogers-holdings-brand-share.jpg'));
-const portfolioShareAsset = 'assets/images/social/rogers-holdings-form-field-site-and-sheet-share.jpg';
+const portfolioShareAsset = 'assets/images/social/rogers-holdings-universal-share-v1.jpg';
 assert.ok(PUBLIC_MANIFEST.includes(portfolioShareAsset));
 for (const property of ['og:image', 'og:image:secure_url', 'twitter:image']) {
   assert.ok(work.includes(`<meta ${property.startsWith('og:') ? 'property' : 'name'}="${property}" content="https://rogersholdingsllc.com/${portfolioShareAsset}">`));
@@ -61,13 +61,13 @@ for (const property of ['og:image', 'og:image:secure_url', 'twitter:image']) {
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'assets/images/social/rogers-holdings-brand-share.jpg'))).digest('hex'),'c7885d45a5212ddceb9fd588a57e9dfebd4e29e900b20c7aaea4aa1ef0197d6f','brand share image must be the approved transparent-logo version 2');
 const webpage=JSON.parse(website.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x=>x['@type']==='WebPage');
 assert.equal(webpage.primaryImageOfPage.width,1200);assert.equal(webpage.primaryImageOfPage.height,630);
-assert.equal(webpage.primaryImageOfPage.url,'https://rogersholdingsllc.com/assets/images/social/rogers-holdings-eastland-website-share.jpg');
+assert.equal(webpage.primaryImageOfPage.url,'https://rogersholdingsllc.com/assets/images/social/rogers-holdings-universal-share-v1.jpg');
 assert.deepEqual(webpage.hasPart.itemListElement.map(x=>x.url),[
  'https://rogersholdingsllc.com/portfolio/precision-fabrication/',
  'https://rogersholdingsllc.com/portfolio/projects/customer-follow-up/'
 ]);
 assert.match(website,/<meta property="og:image:type" content="image\/jpeg">/);
-assert.match(website,/A screenshot of the Eastland First Church of God website/);
+assert.equal(webpage.primaryImageOfPage.caption,'Rogers Holdings LLC: Let’s make work easier. Websites, spreadsheets, and custom web apps.');
 assert.doesNotMatch(home, /missy-artwork-extracted|missy-workbook-redacted/);
 // Only the reviewed, flattened actual dashboard derivative may enter active proof.
 for(const page of [work,missyDetail]) {
