@@ -88,3 +88,8 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-roster-features li{display:flex;align-items:baseline;gap:7px}
 .rh-roster-features li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 5px;transform:translateY(-2px)}
 .rh-apps .rh-app-spotlight .rh-app-request{gap:.5em;padding-inline:13px}
+
+/* Show the real workspace preview without cropping the interface. */
+.rh-apps .rh-app-spotlight .rh-roster-preview{display:flex;flex-direction:column;justify-content:center;align-items:stretch;aspect-ratio:auto;background:#152433}
+.rh-apps .rh-roster-preview img{aspect-ratio:auto;max-width:100%;height:auto}
+.rh-apps .rh-roster-preview figcaption{margin:0;padding:7px 12px;color:#d4e1eb;font-size:11px;line-height:1.35;text-align:left}

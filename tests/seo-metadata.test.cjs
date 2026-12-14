@@ -76,6 +76,8 @@ for (const page of ['index.html','our-apps/index.html']) {
   assert.match(roster, /href="mailto:briankeith@rogersholdingsllc.com\?subject=Roster%20Ring%20demo%20request"/);
   assert.match(roster, /Request a demo/);
   assert.match(roster, /See how it works/);
+  assert.match(roster, /roster-ring-workspace-preview\.jpg/);
+  assert.match(roster, /Sample workspace shown/);
   assert.match(html, /Public preview · Seller signup closed/);
   assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
   assert.match(html, /src="\/assets\/images\/our-apps\/lso-mobile-showcase\.svg"/);
