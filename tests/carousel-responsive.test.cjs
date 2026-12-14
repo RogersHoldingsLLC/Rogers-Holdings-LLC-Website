@@ -23,7 +23,7 @@ const lsoImages=images.filter(img => /src="https:\/\/lso\.rogersholdingsllc\.com
 assert.deepEqual(lsoImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),lsoAssets);
 assert.equal(images.length - appImages.length - lsoImages.length, 3, 'preserve all three existing project images');
 assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
- 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png', 'roster-ring-share.jpg', 'roster-ring-icon.svg', 'vault-dashboard-demo.svg',
+ 'roster-ring-share.jpg', 'roster-ring-icon.svg', 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png', 'vault-dashboard-demo.svg',
 ], 'local product screenshots and icons in intended order');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
@@ -43,3 +43,14 @@ assert.match(region, /IntersectionObserver/);
 assert.match(region, /prefers-reduced-motion: reduce/);
 for (const [, asset] of video.matchAll(/\b(?:poster|data-src|src)="([^"]+)"/g)) assert.ok(exists(asset), asset);
 console.log('PASS Graphite homepage: responsive media, safe video timing, reduced-motion support and no-script access.');
+
+for (const [page, content] of [['homepage', html], ['Our Apps', fs.readFileSync(root + '/our-apps/index.html', 'utf8')]]) {
+ const appSection = content.match(/<section class="rh-apps"[^>]*>[\s\S]*?<\/section>/)?.[0];
+ assert.ok(appSection, page);
+ const isFeatured = 'class="rh-app-card rh-app-roster rh-app-spotlight" id="roster-ring"';
+ assert.equal(appSection.split(isFeatured).length - 1, 1, page + ' has one featured Roster Ring');
+ assert.ok(appSection.indexOf(isFeatured) < appSection.indexOf('class="rh-apps-grid"'), page + ' leads with the wide feature');
+ for (const app of ['check', 'shelf', 'lso', 'pray', 'vault']) {
+  assert.ok(appSection.indexOf('class="rh-app-card rh-app-' + app + '"') > appSection.indexOf('class="rh-apps-grid"'), page + ': ' + app + ' remains compact');
+ }
+}
