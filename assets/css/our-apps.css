@@ -55,7 +55,7 @@ body.rh-apps-page #main-content{background:#181a1d;color:#f5eddb}
 body.rh-apps-page > .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 
-/* Two rows of app cards on wider screens, one column on phones. */
+/* Compact app cards use two columns on wider screens and one on phones. */
 .rh-app-lso{background:radial-gradient(ellipse at 100% 12%,#72513161,transparent 73%),#24201b;border-color:#d1a36361;--accent:#f0ca8c}
 .rh-app-pray{background:radial-gradient(ellipse at 100% 12%,#426b6261,transparent 73%),#1d2d2b;border-color:#8ab6a961;--accent:#c4e6d7}
 .rh-apps .rh-app-pray .rh-app-figure{border-color:#8ab6a961}
@@ -72,10 +72,16 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 }
 @media(prefers-contrast:more){.rh-apps .rh-app-copy{background-image:none}}
 
-/* Keep the small Vault spotlight and the client heading in the same system as the main app cards. */
+/* Feature Roster Ring across the full grid width while keeping Vault compact. */
 .gallery-home .rh-client-heading{container-type:inline-size}
 .gallery-home .rh-client-heading h2{margin:0;color:#fff1d5;font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
-.rh-apps .rh-app-spotlight{margin-top:15px;background:radial-gradient(ellipse at 100% 12%,#466a675f,transparent 73%),#172624;border-color:#8bc4b35c;--accent:#b2e5da}
-.rh-apps .rh-app-spotlight .rh-app-figure{border-color:#8bc4b35c}
-.rh-apps .rh-app-spotlight-note{font-size:.78rem;color:#c9d8d1;margin-top:9px}
-@container (min-width:520px){.rh-apps .rh-app-spotlight{display:grid;grid-template-columns:minmax(0,.43fr) minmax(0,.57fr);align-items:stretch}.rh-apps .rh-app-spotlight .rh-app-figure{border-bottom:0;border-right:1px solid #8bc4b35c;display:grid;place-items:center;aspect-ratio:auto;background:#152723}.rh-apps .rh-app-spotlight .rh-app-copy{align-content:center}}
+.rh-apps .rh-app-spotlight{margin-bottom:15px}
+.rh-apps .rh-app-spotlight .rh-app-copy :is(h2,h3){font-size:clamp(28px,4.6cqi,53px)}
+@container (min-width:520px){
+ .rh-apps .rh-app-spotlight{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);align-items:stretch}
+ .rh-apps .rh-app-spotlight .rh-app-figure{border-bottom:0;border-right:1px solid #83a8c061;display:grid;place-items:center;aspect-ratio:auto;background:#152433}
+ .rh-apps .rh-app-spotlight .rh-app-copy{align-content:center;padding:clamp(16px,2.2cqi,29px)}
+}
+.rh-app-vault{background:radial-gradient(ellipse at 100% 12%,#466a675f,transparent 73%),#172624;border-color:#8bc4b35c;--accent:#b2e5da}
+.rh-apps .rh-app-vault .rh-app-figure{border-color:#8bc4b35c}
+.rh-apps .rh-app-vault-note{font-size:.78rem;color:#c9d8d1;margin-top:9px}
