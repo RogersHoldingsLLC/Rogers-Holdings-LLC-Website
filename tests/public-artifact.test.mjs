@@ -24,8 +24,9 @@ function artifactHashes() {
 
 validateSourceBoundary();
 assert.deepEqual(PUBLIC_MANIFEST, JSON.parse(fs.readFileSync(new URL('./approved-public-manifest.json', import.meta.url), 'utf8')), 'approved Graphite production manifest and portfolio media');
-assert.equal(PUBLIC_MANIFEST.length, 495);
-assert.ok(PUBLIC_MANIFEST.includes('assets/images/our-apps/roster-ring-announcement-controls.jpg'));
+assert.equal(PUBLIC_MANIFEST.length, 496);
+assert.ok(PUBLIC_MANIFEST.includes('assets/images/our-apps/roster-ring-laptop-screen.jpg'));
+assert.ok(PUBLIC_MANIFEST.includes('assets/images/our-apps/roster-ring-phone-screen.jpg'));
 assert.ok(!PUBLIC_MANIFEST.includes('assets/images/our-apps/vault-dashboard-demo.svg'));
 const doneToday = 'preview/done-today/';
 const doneTodayPages = ['index.html', 'our-work/index.html', 'get-a-quote/index.html'];
