@@ -97,3 +97,11 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-apps .rh-app-spotlight .rr-card-tagline{font-family:Georgia,"Times New Roman",serif;color:#fff1d5;font-size:clamp(24px,5.15cqi,52px);line-height:1.04;letter-spacing:-.047em;font-weight:700;max-width:none;margin:12px 0 8px}
 .rh-apps .rr-card-tagline span{display:block}
 .rh-apps .rr-card-tagline span+span{color:#adcbe1}
+
+/* Use the wider card body to separate the message from its two next steps. */
+@container (min-width:780px){
+ .rh-apps .rh-app-spotlight .rh-app-copy{grid-template-columns:44px minmax(0,1fr) minmax(185px,26%);column-gap:16px;padding:22px 24px 24px}
+ .rh-apps .rh-app-spotlight .rr-card-tagline{font-size:clamp(40px,5.4cqi,59px)}
+ .rh-apps .rh-app-spotlight .rh-app-copy .rh-app-actions{grid-column:3;grid-row:1/span 4;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;margin:0 0 0 4px;padding-left:clamp(15px,2.5cqi,32px);border-left:1px solid #9cb8cb55}
+ .rh-apps .rh-app-spotlight .rh-app-request{min-height:48px;padding-inline:15px}
+}
