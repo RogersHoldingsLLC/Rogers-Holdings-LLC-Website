@@ -72,7 +72,7 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 }
 @media(prefers-contrast:more){.rh-apps .rh-app-copy{background-image:none}}
 
-/* Feature Roster Ring across the full grid width while keeping Vault compact. */
+/* Full-width Roster Ring showcase, with four compact cards beneath it. */
 .gallery-home .rh-client-heading{container-type:inline-size}
 .gallery-home .rh-client-heading h2{margin:0;color:#fff1d5;font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,5.5cqi,66px);letter-spacing:-.06em;line-height:1.03;font-weight:730}
 .rh-apps .rh-app-spotlight{margin-bottom:15px}
@@ -82,6 +82,9 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
  .rh-apps .rh-app-spotlight .rh-app-figure{border-bottom:0;border-right:1px solid #83a8c061;display:grid;place-items:center;aspect-ratio:auto;background:#152433}
  .rh-apps .rh-app-spotlight .rh-app-copy{align-content:center;padding:clamp(16px,2.2cqi,29px)}
 }
-.rh-app-vault{background:radial-gradient(ellipse at 100% 12%,#466a675f,transparent 73%),#172624;border-color:#8bc4b35c;--accent:#b2e5da}
-.rh-apps .rh-app-vault .rh-app-figure{border-color:#8bc4b35c}
-.rh-apps .rh-app-vault-note{font-size:.78rem;color:#c9d8d1;margin-top:9px}
+
+.rh-apps .rh-app-spotlight .rh-roster-tagline{color:#f6f0e6;font-weight:700;font-size:clamp(16px,2.15cqi,23px);line-height:1.24;margin:0 0 8px;max-width:none}
+.rh-apps .rh-app-spotlight .rh-roster-features{padding:0;margin:12px 0 2px;list-style:none;display:grid;gap:5px;font-size:13px;line-height:1.35;color:#e1ebf2}
+.rh-roster-features li{display:flex;align-items:baseline;gap:7px}
+.rh-roster-features li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 5px;transform:translateY(-2px)}
+.rh-apps .rh-app-spotlight .rh-app-request{gap:.5em;padding-inline:13px}
