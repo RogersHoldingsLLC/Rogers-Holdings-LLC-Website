@@ -92,3 +92,6 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-apps .rh-roster-preview figcaption{margin:0;padding:6px 14px;font-size:10px;line-height:1.4;text-align:left;color:#dce7ee}
 
 .rh-apps .rr-device-stage .rr-phone-screen img{object-fit:contain}
+
+.rh-apps .rh-app-spotlight .rh-app-copy :is(h2,h3){margin:0 0 4px}
+.rh-apps .rh-app-spotlight .rr-card-tagline{color:#f5eee2;font-weight:750;margin:10px 0 3px}
