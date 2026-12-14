@@ -237,9 +237,9 @@ proportionally resized to 576×720 and compressed without facial edits. Its
 embedded vCard photo matches the card asset; contact fields, card markup,
 styles, links, and QR destination remain unchanged.
 
-The About page uses Brian’s approved square navy-shirt portrait, proportionally
-resized and compressed without cropping or additional retouching. Homepage and
-digital-card portraits are unchanged.
+The About page uses Brian’s approved office portrait, proportionally resized
+and compressed without cropping or additional retouching for the website.
+Homepage and digital-card portraits are unchanged.
 
 ## Release checks
 
