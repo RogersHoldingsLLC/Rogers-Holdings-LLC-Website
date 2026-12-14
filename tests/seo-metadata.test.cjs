@@ -62,22 +62,20 @@ assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps, 
 
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
-  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray|roster)"/g)].length,5);
+  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray|vault)"/g)].length,5);
   const pray=html.match(/<article class="rh-app-card rh-app-pray"[\s\S]*?<\/article>/)?.[0];
   assert.ok(pray);
   assert.match(pray,/href="https:\/\/pray\.rogersholdingsllc\.com\/" aria-label="Open Pray Awhile"/);
   assert.match(pray,/Free · Public beta/);
-  const roster=html.match(/<article class="rh-app-card rh-app-roster"[\s\S]*?<\/article>/)?.[0];
+  const roster=html.match(/<article class="rh-app-card rh-app-roster rh-app-spotlight"[\s\S]*?<\/article>/)?.[0];
   assert.ok(roster);
   assert.match(roster,/href="https:\/\/roster\.rogersholdingsllc\.com\/"/);
   assert.match(roster,/Recipients can opt out of future calls/);
   assert.doesNotMatch(roster,/\/owner|\/eastland|\/sign-in|signup|texting|dial-in/i);
-  const vault=html.match(/<article class="rh-app-card rh-app-spotlight"[\s\S]*?<\/article>/);
-  if(page==='index.html'){
-    assert.ok(vault);
-    assert.match(vault[0],/Not open for signup yet/);
-    assert.doesNotMatch(vault[0],/\bhref=|<form\b/);
-  }else assert.equal(vault,null);
+  const vault=html.match(/<article class="rh-app-card rh-app-vault"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(vault, 'keep a compact Family Vault card on both pages');
+  assert.match(vault,/Not open for signup yet/);
+  assert.doesNotMatch(vault,/\bhref=|<form\b/);
   assert.match(html, /Public preview · Seller signup closed/);
   assert.match(html, /href="https:\/\/lso\.rogersholdingsllc\.com\/" aria-label="Preview Live Sales Organizer"/);
   assert.match(html, /src="\/assets\/images\/our-apps\/lso-mobile-showcase\.svg"/);
