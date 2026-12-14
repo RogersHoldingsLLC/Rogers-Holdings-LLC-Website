@@ -54,3 +54,8 @@ for (const [page, content] of [['homepage', html], ['Our Apps', fs.readFileSync(
   assert.ok(appSection.indexOf('class="rh-app-card rh-app-' + app + '"') > appSection.indexOf('class="rh-apps-grid"'), page + ': ' + app + ' remains compact');
  }
 }
+
+const galleryCss = fs.readFileSync(root + '/assets/css/our-apps.css', 'utf8');
+assert.match(galleryCss, /\.rh-apps \.rh-app-card\{display:flex;flex-direction:column/);
+assert.doesNotMatch(galleryCss, /\.rh-apps \.rh-app-spotlight\{[^}]*grid-template-columns/, 'featured card stacks like the other app cards');
+assert.match(galleryCss, /\.rh-roster-preview\{[^}]*aspect-ratio:1200\/630/, 'use the same image stage proportions');
