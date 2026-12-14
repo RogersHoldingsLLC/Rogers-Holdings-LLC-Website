@@ -94,4 +94,6 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-apps .rr-device-stage .rr-phone-screen img{object-fit:contain}
 
 .rh-apps .rh-app-spotlight .rh-app-copy :is(h2,h3){margin:0 0 4px}
-.rh-apps .rh-app-spotlight .rr-card-tagline{color:#f5eee2;font-weight:750;margin:10px 0 3px}
+.rh-apps .rh-app-spotlight .rr-card-tagline{font-family:Georgia,"Times New Roman",serif;color:#fff1d5;font-size:clamp(24px,5.15cqi,52px);line-height:1.04;letter-spacing:-.047em;font-weight:700;max-width:none;margin:12px 0 8px}
+.rh-apps .rr-card-tagline span{display:block}
+.rh-apps .rr-card-tagline span+span{color:#adcbe1}
