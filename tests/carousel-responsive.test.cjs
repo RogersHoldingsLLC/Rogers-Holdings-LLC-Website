@@ -23,7 +23,7 @@ const lsoImages=images.filter(img => /src="https:\/\/lso\.rogersholdingsllc\.com
 assert.deepEqual(lsoImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),lsoAssets);
 assert.equal(images.length - appImages.length - lsoImages.length, 3, 'preserve all three existing project images');
 assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
- 'roster-ring-workspace-preview.jpg', 'roster-ring-icon.svg', 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png',
+ 'roster-ring-announcement-controls.jpg', 'roster-ring-icon.svg', 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png',
 ], 'local product screenshots and icons in intended order');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
@@ -58,4 +58,4 @@ for (const [page, content] of [['homepage', html], ['Our Apps', fs.readFileSync(
 const galleryCss = fs.readFileSync(root + '/assets/css/our-apps.css', 'utf8');
 assert.match(galleryCss, /\.rh-apps \.rh-app-card\{display:flex;flex-direction:column/);
 assert.doesNotMatch(galleryCss, /\.rh-apps \.rh-app-spotlight\{[^}]*grid-template-columns/, 'featured card stacks like the other app cards');
-assert.match(galleryCss, /\.rh-roster-preview\{[^}]*aspect-ratio:1200\/630/, 'use the same image stage proportions');
+assert.match(galleryCss, /\.rh-roster-preview img\{[^}]*aspect-ratio:1280\/424/, 'feature uses a full-bleed image without padding');
