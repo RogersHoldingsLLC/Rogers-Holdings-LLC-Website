@@ -71,13 +71,13 @@ for (const page of ['index.html','our-apps/index.html']) {
   assert.ok(roster);
   assert.match(roster, /class="rh-app-label">A Rogers Holdings app<\/span>/);
   assert.match(roster,/href="https:\/\/roster\.rogersholdingsllc\.com\/"/);
-  assert.match(roster,/Recipients can opt out of future calls/);
+  assert.match(roster, /id="rh-roster-title">Roster Ring<\/h[23]>\s*<span class="rh-app-label">A Rogers Holdings app<\/span>\s*<p class="rr-card-tagline">Record it once\. Get the word out\.<\/p>\s*<p class="rr-card-description">Send voice announcements to one group or your whole roster\.<\/p>/);
   assert.doesNotMatch(roster,/\/owner|\/eastland|\/sign-in|signup|texting|dial-in/i);
   assert.doesNotMatch(html, /Family Vault|vault-dashboard-demo\.svg/);
   assert.match(roster, /href="mailto:briankeith@rogersholdingsllc.com\?subject=Roster%20Ring%20demo%20request"/);
   assert.match(roster, /Request a demo/);
   assert.match(roster, /See how it works/);
-  assert.match(roster, /roster-ring-laptop-screen\.jpg/);
+  assert.match(roster, /roster-ring-laptop-top\.jpg/);
   assert.match(roster, /roster-ring-phone-screen\.jpg/);
   assert.match(roster, /Sample workspace shown/);
   assert.match(html, /Public preview · Seller signup closed/);

@@ -46,7 +46,7 @@ export const PUBLIC_MANIFEST = Object.freeze([
   'assets/images/our-apps/pray-awhile-icon.png',
   'assets/images/our-apps/pray-awhile-share.webp',
   'assets/images/our-apps/roster-ring-icon.svg',
-  'assets/images/our-apps/roster-ring-laptop-screen.jpg',
+  'assets/images/our-apps/roster-ring-laptop-top.jpg',
   'assets/images/our-apps/roster-ring-phone-screen.jpg',
   'assets/images/our-apps/roster-ring-share.jpg',
   'assets/images/our-apps/shelf-premium.jpg',

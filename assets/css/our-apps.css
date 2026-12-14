@@ -87,6 +87,11 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-apps .rr-laptop::after{content:"";position:absolute;inset:auto 0 0;height:6.1%;border-radius:0 0 8% 8% / 0 0 75% 75%;background:linear-gradient(#cdd6d9,#84949f 32%,#35454e 90%);box-shadow:0 3px 6px #14232b73}
 .rh-apps .rr-phone{position:absolute;right:8%;top:6%;width:22%;height:88%;border-radius:11% / 5.2%;background:#182328;padding:.85%;box-shadow:0 0 0 1px #dae6ebcf,0 14px 24px #172a346f}
 .rh-apps .rr-phone::after{content:"";position:absolute;width:30%;height:3.2%;top:2%;left:35%;border-radius:20px;background:#0f181d;pointer-events:none}
-.rh-apps .rr-phone-screen{width:100%;height:100%;border-radius:10% / 4.8%;overflow:hidden;background:#263238}
+.rh-apps .rr-phone-screen{position:absolute;inset:5.6% 3.9% 2.4%;width:auto;height:auto;border-radius:10% / 4.8%;overflow:hidden;background:#263238}
 .rh-apps .rr-device-stage :is(.rr-laptop-screen,.rr-phone-screen) img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center top}
 .rh-apps .rh-roster-preview figcaption{margin:0;padding:6px 14px;font-size:10px;line-height:1.4;text-align:left;color:#dce7ee}
+
+.rh-apps .rr-device-stage .rr-phone-screen img{object-fit:contain}
+
+.rh-apps .rh-app-spotlight .rh-app-copy :is(h2,h3){margin:0 0 4px}
+.rh-apps .rh-app-spotlight .rr-card-tagline{color:#f5eee2;font-weight:750;margin:10px 0 3px}
