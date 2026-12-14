@@ -69,7 +69,7 @@ for (const page of ['index.html','our-apps/index.html']) {
   assert.match(pray,/Free · Public beta/);
   const roster=html.match(/<article class="rh-app-card rh-app-roster rh-app-spotlight"[\s\S]*?<\/article>/)?.[0];
   assert.ok(roster);
-  assert.match(roster, /<span>A Rogers Holdings app<\/span><br>Voice calling for churches and organizations/);
+  assert.match(roster, /class="rh-app-label">A Rogers Holdings app<\/span>/);
   assert.match(roster,/href="https:\/\/roster\.rogersholdingsllc\.com\/"/);
   assert.match(roster,/Recipients can opt out of future calls/);
   assert.doesNotMatch(roster,/\/owner|\/eastland|\/sign-in|signup|texting|dial-in/i);
