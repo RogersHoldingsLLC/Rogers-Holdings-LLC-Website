@@ -58,15 +58,20 @@ for(const product of ['Check Ahead','Shelf Help']){
 assert.equal([...apps.matchAll(/href="mailto:briankeith@rogersholdingsllc.com\?subject=.*?%20beta%20access/g)].length,2);
 assert.doesNotMatch(apps,/<form\b|<iframe\b/);
 assert.match(read('index.html'),/href="\/our-apps\/">Explore all apps/);
-assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps in private beta/);
+assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps, including Roster Ring/);
 
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
-  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray)"/g)].length,4);
+  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray|roster)"/g)].length,5);
   const pray=html.match(/<article class="rh-app-card rh-app-pray"[\s\S]*?<\/article>/)?.[0];
   assert.ok(pray);
   assert.match(pray,/href="https:\/\/pray\.rogersholdingsllc\.com\/" aria-label="Open Pray Awhile"/);
   assert.match(pray,/Free · Public beta/);
+  const roster=html.match(/<article class="rh-app-card rh-app-roster"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(roster);
+  assert.match(roster,/href="https:\/\/roster\.rogersholdingsllc\.com\/"/);
+  assert.match(roster,/Recipients can opt out of future calls/);
+  assert.doesNotMatch(roster,/\/owner|\/eastland|\/sign-in|signup|texting|dial-in/i);
   const vault=html.match(/<article class="rh-app-card rh-app-spotlight"[\s\S]*?<\/article>/);
   if(page==='index.html'){
     assert.ok(vault);

@@ -59,6 +59,8 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
 .rh-app-lso{background:radial-gradient(ellipse at 100% 12%,#72513161,transparent 73%),#24201b;border-color:#d1a36361;--accent:#f0ca8c}
 .rh-app-pray{background:radial-gradient(ellipse at 100% 12%,#426b6261,transparent 73%),#1d2d2b;border-color:#8ab6a961;--accent:#c4e6d7}
 .rh-apps .rh-app-pray .rh-app-figure{border-color:#8ab6a961}
+.rh-app-roster{background:radial-gradient(ellipse at 100% 12%,#48647a66,transparent 73%),#1a2a3a;border-color:#83a8c061;--accent:#c0d3e1}
+.rh-apps .rh-app-roster .rh-app-figure{border-color:#83a8c061}
 @container(min-width:900px){.rh-apps .rh-app-copy :is(h2,h3,h4){font-size:clamp(22px,2.65cqi,31px)}}
 
 /* Keep the artwork and app marks untouched; finish only the lower-left body of the cards. */
