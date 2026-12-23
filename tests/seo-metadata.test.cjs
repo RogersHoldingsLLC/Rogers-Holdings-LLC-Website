@@ -62,7 +62,13 @@ assert.match(read('our-work/index.html'),/href="\/our-apps\/">Explore our apps, 
 
 for (const page of ['index.html','our-apps/index.html']) {
   const html=read(page);
-  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray)"/g)].length,4);
+  assert.equal([...html.matchAll(/<article class="rh-app-card rh-app-(?:check|shelf|lso|pray|rally)"/g)].length,5);
+  const racing=html.match(/<article class="rh-app-card rh-app-rally"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(racing);
+  assert.match(racing, /href="https:\/\/racing\.rogersholdingsllc\.com\/" aria-label="Play Rowdy Rally Racing"/);
+  assert.match(racing, /src="https:\/\/racing\.rogersholdingsllc\.com\/rowdy-share\.jpg"/);
+  assert.match(racing, /Original browser game/);
+  assert.ok(html.indexOf('id="roster-ring"') < html.indexOf('id="rowdy-rally-racing"'), 'Roster Ring remains the lead feature');
   const pray=html.match(/<article class="rh-app-card rh-app-pray"[\s\S]*?<\/article>/)?.[0];
   assert.ok(pray);
   assert.match(pray,/href="https:\/\/pray\.rogersholdingsllc\.com\/" aria-label="Open Pray Awhile"/);
