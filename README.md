@@ -337,3 +337,7 @@ November 25, 2026: renewed portfolio captures from current public sites and exam
 ### Rowdy Rally Racing portfolio addition (December 22, 2026)
 
 Added one compact, original browser game card to the homepage and Our Apps gallery, using the existing game artwork and icon from its branded domain. The direct play link opens the existing public game. Roster Ring remains the lead feature; services, navigation, existing product cards, brand metadata, and unrelated content stay intact.
+
+### Corporate homepage share artwork refresh (December 22, 2026)
+
+Replaced the general homepage share preview with a 1200×630 graphite and gold graphic using the official Rogers Holdings logo and the existing brand fold. It has no project screenshots, keeps the brand and service positioning, and uses a unique asset URL in Open Graph, Twitter and structured data. Page-specific and previous portfolio preview assets stay unchanged. No visible homepage or app card changes.
