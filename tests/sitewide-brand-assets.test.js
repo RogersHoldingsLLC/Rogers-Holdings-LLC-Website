@@ -53,14 +53,17 @@ for (const page of marketablePages) {
   assert.match(page, /<meta name="twitter:image" content="https:\/\/rogersholdingsllc\.com\/assets\/images\/social\//);
   assert.match(page, /<meta name="twitter:image:alt" content="[^"]+">/);
 }
-for (const [page, asset] of [[homepage, 'rogers-holdings-form-field-site-and-sheet-share.jpg'], [webCreation, 'rogers-holdings-eastland-website-share.jpg']]) {
+for (const [page, asset] of [[homepage, 'rogers-holdings-corporate-share-20261222.jpg'], [webCreation, 'rogers-holdings-eastland-website-share.jpg']]) {
   const expected = 'https://rogersholdingsllc.com/assets/images/social/' + asset;
   for (const [attr, tag] of [['property','og:image'], ['property','og:image:secure_url'], ['name','twitter:image']]) {
     assert.ok(page.includes(`<meta ${attr}="${tag}" content="${expected}">`));
   }
 }
-assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-form-field-site-and-sheet-share.jpg'))).digest('hex'), '0a4fd65cc9234f251993ec1c1c6fd8153b1d6d5d9db7e335af498fcfdb43ed80', 'exact owner-approved homepage share artwork');
-assert.match(homepage, /Let’s make work easier\. Form \/ Field example website and matching green and cream quote follow-up workbook\./);
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-form-field-site-and-sheet-share.jpg'))).digest('hex'), '0a4fd65cc9234f251993ec1c1c6fd8153b1d6d5d9db7e335af498fcfdb43ed80', 'previous portfolio share artwork remains unchanged');
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg'))).digest('hex'), 'bd70f18418f3df904230acae8812f0062319ddce1440bbfd4343eadfc2e8cce9', 'exact new corporate homepage share artwork');
+assert.deepEqual(jpegDimensions('assets/images/social/rogers-holdings-corporate-share-20261222.jpg'), { width: 1200, height: 630 });
+assert.ok(fs.statSync(path.join(ROOT, 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg')).size < 500_000);
+assert.match(homepage, /Let’s make work easier\. Websites, spreadsheets, web apps, and automation\./);
 assert.match(snapshot, /business-snapshot-share\.jpg/);
 assert.doesNotMatch(homepage + snapshot + brian + privacy + repair, /brand-card\.jpeg/);
 
