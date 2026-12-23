@@ -19,16 +19,22 @@ const lsoAssets = [
  'https://lso.rogersholdingsllc.com/assets/live-sales-organizer-on-air-touch.png',
 ];
 const appImages = images.filter(img => img.includes('/assets/images/our-apps/'));
+const racingAssets = [
+ 'https://racing.rogersholdingsllc.com/rowdy-share.jpg',
+ 'https://racing.rogersholdingsllc.com/rowdy-icon-192.png',
+];
+const racingImages = images.filter(img => /src="https:\/\/racing\.rogersholdingsllc\.com\//.test(img));
+assert.deepEqual(racingImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),racingAssets);
 const lsoImages=images.filter(img => /src="https:\/\/lso\.rogersholdingsllc\.com\//.test(img));
 assert.deepEqual(lsoImages.map(img=>img.match(/\bsrc="([^"]+)"/)?.[1]),lsoAssets);
-assert.equal(images.length - appImages.length - lsoImages.length, 3, 'preserve all three existing project images');
+assert.equal(images.length - appImages.length - lsoImages.length - racingImages.length, 3, 'preserve all three existing project images');
 assert.deepEqual(appImages.map(img => img.match(/our-apps\/([^"]+)"/)?.[1]), [
  'roster-ring-laptop-top.jpg', 'roster-ring-phone-screen.jpg', 'roster-ring-icon.svg', 'check-premium.jpg', 'check-icon.png', 'shelf-premium.jpg', 'shelf-icon.png', 'lso-mobile-showcase.svg', 'pray-awhile-share.webp', 'pray-awhile-icon.png',
 ], 'local product screenshots and icons in intended order');
 assert.equal(images.filter(img => img.includes('/portfolio/showcase/missy-redacted.png')).length, 1);
 for (const image of images) {
  const src = image.match(/\bsrc="([^"]+)"/)?.[1];
- assert.ok(src && (lsoAssets.includes(src) || exists(src)));
+ assert.ok(src && (lsoAssets.includes(src) || racingAssets.includes(src) || exists(src)));
  assert.match(image, /\bwidth="[1-9]\d*" height="[1-9]\d*"/);
  assert.match(image, /\bloading="lazy" decoding="async"/);
 }
@@ -50,7 +56,7 @@ for (const [page, content] of [['homepage', html], ['Our Apps', fs.readFileSync(
  const isFeatured = 'class="rh-app-card rh-app-roster rh-app-spotlight" id="roster-ring"';
  assert.equal(appSection.split(isFeatured).length - 1, 1, page + ' has one featured Roster Ring');
  assert.ok(appSection.indexOf(isFeatured) < appSection.indexOf('class="rh-apps-grid"'), page + ' leads with the wide feature');
- for (const app of ['check', 'shelf', 'lso', 'pray']) {
+ for (const app of ['check', 'shelf', 'lso', 'pray', 'rally']) {
   assert.ok(appSection.indexOf('class="rh-app-card rh-app-' + app + '"') > appSection.indexOf('class="rh-apps-grid"'), page + ': ' + app + ' remains compact');
  }
 }

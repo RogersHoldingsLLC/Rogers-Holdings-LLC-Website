@@ -105,3 +105,6 @@ body.rh-apps-page > .skip-link:focus{clip-path:none;width:auto;height:auto}
  .rh-apps .rh-app-spotlight .rh-app-copy .rh-app-actions{grid-column:3;grid-row:1/span 4;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;margin:0 0 0 4px;padding-left:clamp(15px,2.5cqi,32px);border-left:1px solid #9cb8cb55}
  .rh-apps .rh-app-spotlight .rh-app-request{min-height:48px;padding-inline:15px}
 }
+
+/* Keep the original racing game in the compact app gallery, below the Roster Ring feature. */
+@container (min-width:781px){.rh-apps .rh-app-rally{grid-column:1/-1;justify-self:center;width:calc((100% - 15px)/2)}}
