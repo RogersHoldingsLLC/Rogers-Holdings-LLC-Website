@@ -5,7 +5,7 @@ Brian authorized publication of the reviewed candidate including final mobile co
 ## Bounded scope
 Bring the existing Website Creation and Spreadsheet Repair offers directly below the hero, followed by the approved Eastland/Missy preview. Remove repeated friction cards, shorten the hero introduction, make direct project inquiry the closing homepage and Our Work action, and retain Snapshot as optional.
 Mobile reads intro, existing Executive Brief image/disclosure, then unchanged CTA buttons. A single figure follows that DOM order; mobile normal flow replaces absolute positioning. Desktop geometry is preserved. Existing case stories, approved assets, offer detail pages, terms and intake stay unchanged.
-Website Creation remains from $2,000, up to five core pages and two consolidated in-scope revision rounds, with agreed scope/quote; domain, hosting and ongoing maintenance are separate. Spreadsheet Repair remains minimum $250. No new promise or guarantee.
+At this release, Website Creation retained up to five core pages and two consolidated in-scope revision rounds, with agreed scope/quote; domain, hosting and ongoing maintenance were separate. Spreadsheet Repair retained its existing scope. The former public rates are superseded; website and spreadsheet services now require a private custom quote. No new promise or guarantee.
 
 ## Validation
 All eight npm test suites, the 49-file public build and git diff --check passed.

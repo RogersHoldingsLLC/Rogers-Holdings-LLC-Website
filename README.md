@@ -341,3 +341,15 @@ Added one compact, original browser game card to the homepage and Our Apps galle
 ### Corporate homepage share artwork refresh (December 22, 2026)
 
 Replaced the general homepage share preview with a 1200×630 graphite and gold graphic using the official Rogers Holdings logo and the existing brand fold. It has no project screenshots, keeps the brand and service positioning, and uses a unique asset URL in Open Graph, Twitter and structured data. Page-specific and previous portfolio preview assets stay unchanged. No visible homepage or app card changes.
+
+
+### Universal corporate share metadata — candidate
+
+The same approved December 22 1200×630 graphite-and-gold JPEG is assigned to
+nine public marketing pages: Home, About, Business Snapshot, Our Apps, Our Work,
+Packages, Services, Spreadsheet Repair and Website Creation. Their social image,
+dimensions, alt text and existing primary-image structured data now agree.
+Page titles, descriptions, canonical URLs, visible content, application-specific
+and portfolio case-study previews, policy pages, and all prior image assets are
+unchanged. The prior assets remain available; third-party cached previews may
+continue to display previous images until recrawled.

@@ -53,18 +53,43 @@ for (const page of marketablePages) {
   assert.match(page, /<meta name="twitter:image" content="https:\/\/rogersholdingsllc\.com\/assets\/images\/social\//);
   assert.match(page, /<meta name="twitter:image:alt" content="[^"]+">/);
 }
-for (const [page, asset] of [[homepage, 'rogers-holdings-corporate-share-20261222.jpg'], [webCreation, 'rogers-holdings-eastland-website-share.jpg']]) {
-  const expected = 'https://rogersholdingsllc.com/assets/images/social/' + asset;
-  for (const [attr, tag] of [['property','og:image'], ['property','og:image:secure_url'], ['name','twitter:image']]) {
-    assert.ok(page.includes(`<meta ${attr}="${tag}" content="${expected}">`));
+const corporateShare = 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg';
+const corporateShareUrl = 'https://rogersholdingsllc.com/' + corporateShare;
+const corporateShareTags = new Map([
+  ['og:image', corporateShareUrl], ['og:image:secure_url', corporateShareUrl],
+  ['og:image:type', 'image/jpeg'], ['og:image:width', '1200'], ['og:image:height', '630'],
+  ['og:image:alt', 'Rogers Holdings LLC — Let’s make work easier. Websites, spreadsheets, web apps, and automation.'],
+  ['twitter:card', 'summary_large_image'], ['twitter:image', corporateShareUrl],
+  ['twitter:image:alt', 'Rogers Holdings LLC: Let’s make work easier. Websites, spreadsheets, web apps, and automation.']
+]);
+const marketingRoutes = ['index.html', 'about/index.html', 'business-snapshot/index.html',
+  'our-apps/index.html', 'our-work/index.html', 'packages/index.html', 'services/index.html',
+  'spreadsheet-repair/index.html', 'website-creation/index.html'];
+const publicManifest = JSON.parse(read('tests/approved-public-manifest.json'));
+assert.ok(publicManifest.includes(corporateShare));
+for (const file of marketingRoutes) {
+  assert.ok(publicManifest.includes(file), file);
+  const page = read(file);
+  for (const [tag, expected] of corporateShareTags) {
+    const attr = tag.startsWith('og:') ? 'property' : 'name';
+    const matches = [...page.matchAll(new RegExp('<meta '+attr+'="'+tag+'" content="([^"]+)">', 'g'))];
+    assert.deepEqual(matches.map(m => m[1]), [expected], file + ': ' + tag);
   }
 }
+for (const page of [homepage, snapshot, webCreation]) {
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const primary = graph.find(entry => entry.primaryImageOfPage)?.primaryImageOfPage;
+  assert.ok(primary, 'primary image is defined');
+  assert.equal(primary.url, corporateShareUrl);
+  assert.equal(primary.width, 1200);
+  assert.equal(primary.height, 630);
+}
 assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-form-field-site-and-sheet-share.jpg'))).digest('hex'), '0a4fd65cc9234f251993ec1c1c6fd8153b1d6d5d9db7e335af498fcfdb43ed80', 'previous portfolio share artwork remains unchanged');
-assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg'))).digest('hex'), 'bd70f18418f3df904230acae8812f0062319ddce1440bbfd4343eadfc2e8cce9', 'exact new corporate homepage share artwork');
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg'))).digest('hex'), 'bd70f18418f3df904230acae8812f0062319ddce1440bbfd4343eadfc2e8cce9', 'exact approved corporate share artwork');
 assert.deepEqual(jpegDimensions('assets/images/social/rogers-holdings-corporate-share-20261222.jpg'), { width: 1200, height: 630 });
 assert.ok(fs.statSync(path.join(ROOT, 'assets/images/social/rogers-holdings-corporate-share-20261222.jpg')).size < 500_000);
 assert.match(homepage, /Let’s make work easier\. Websites, spreadsheets, web apps, and automation\./);
-assert.match(snapshot, /business-snapshot-share\.jpg/);
+assert.ok(publicManifest.includes('assets/images/social/business-snapshot-share.jpg'), 'previous Snapshot artwork preserved');
 assert.doesNotMatch(homepage + snapshot + brian + privacy + repair, /brand-card\.jpeg/);
 
 for (const page of [homepage, snapshot, brian, privacy, repair]) {
