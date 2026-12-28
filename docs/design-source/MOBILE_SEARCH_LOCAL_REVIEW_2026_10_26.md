@@ -30,7 +30,7 @@ Phone first viewport, measured from page top:
 - Fifth-service inquiry goes to the existing contact section. RH phone remains `859-404-4351`; email remains `briankeith@rogersholdingsllc.com`.
 - Required fields, consent value, validation lengths, blank and valid synthetic local form states were checked without submitting. Zero POST requests observed. No email or phone app opened.
 - Active sculpture settled in 4.525–4.558s at 1440/768/390/375/320. Final yaw zero; pixels unchanged and no continuing sculpture animation-frame scheduling. Reduced motion: immediate static, zero sculpture frames scheduled.
-- All pre-existing image bytes, form/input/textarea/button attributes, consent markup and delivery/animation scripts match the baseline. HEW source and public contact page remain unchanged. Website starting price $2,000, focused existing-workbook repair minimum $250, and separate custom workbook scoping remain unchanged.
+- All pre-existing image bytes, form/input/textarea/button attributes, consent markup and delivery/animation scripts match the baseline. HEW source and public contact page remain unchanged. Website pricing and focused existing-workbook repair pricing were unchanged at this release, as was separate custom workbook scoping. The former public rates are superseded; website and spreadsheet services now require a private custom quote.
 
 ## Repository checks
 

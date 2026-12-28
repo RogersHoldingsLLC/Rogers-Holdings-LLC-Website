@@ -5,7 +5,7 @@ Scope: accumulated v9 clarity changes plus v10 finite motion and measured spacin
 - Hero names websites, spreadsheets, forms/intake and business documents while retaining the business-first headline and meaning.
 - One Free Business Snapshot navigation entry leads to the request page; an explicitly labeled overview/sample link returns to the homepage overview.
 - Both real client stories precede fictional examples. Synthetic-data, fictional/concept and non-result disclosures remain visible.
-- New/custom workbook discussions are separately scoped/quoted, and Missy's past custom work is distinguished from focused repair. The $250 minimum, existing-workbook/workflow/result boundary and other repair terms are unchanged.
+- New/custom workbook discussions are separately scoped/quoted, and Missy's past custom work is distinguished from focused repair. The existing-workbook/workflow/result boundary and other repair terms were unchanged at this release. The former public rates are superseded; website and spreadsheet services now require a private custom quote.
 - The preferred black RH material, official source-derived gold frame and soft shadow are preserved at the modestly reduced v9 display size.
 - The pause control is removed. A brief shallow turn ends front-facing within five seconds; reduced motion is immediately static. Browser instrumentation confirms no continuing animation-frame scheduling after settling.
 - Hero reading widths/rhythm, phone founder caption layout, tablet Snapshot heading/sample size and inline service links receive scoped spacing corrections.

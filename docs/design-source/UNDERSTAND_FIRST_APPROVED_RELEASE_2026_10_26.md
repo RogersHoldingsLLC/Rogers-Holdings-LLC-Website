@@ -14,7 +14,7 @@ Owner publication authorization applies to the reviewed website refresh only.
 
 ## Preserved boundaries
 
-Website Creation remains from $2,000, up to five core pages, two consolidated in-scope revision rounds, with scope/quote agreed before work. Domain, hosting and maintenance remain separate. Spreadsheet Repair retains its $250 USD minimum and existing terms.
+At this release, Website Creation retained up to five core pages, two consolidated in-scope revision rounds, with scope/quote agreed before work. Domain, hosting and maintenance remained separate. Spreadsheet Repair retained its existing terms. The former public rates are superseded; website and spreadsheet services now require a private custom quote.
 
 Snapshot remains free, optional and separate. Form fields, consent, endpoint, Turnstile, validation and submission behavior are unchanged. No production form was submitted for release testing.
 

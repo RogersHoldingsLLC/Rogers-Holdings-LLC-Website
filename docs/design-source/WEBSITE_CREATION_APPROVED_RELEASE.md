@@ -4,7 +4,7 @@ Brian Rogers authorized implementation and publication on 2026-10-12, including 
 
 ## Scope
 
-Small Business Website Creation starts at $2,000. A fixed scope and quote are agreed before work begins; the starting price is not a universal project price.
+Small Business Website Creation had an advertised starting rate at this release. That former public rate is superseded; website and spreadsheet services now require a private custom quote. A fixed scope and quote are agreed before work begins.
 
 The offer includes up to five core pages, client-supplied approved content and images, responsive layouts, clear contact paths, basic page titles and descriptions, launch checks and two consolidated rounds of in-scope revisions. Clients work directly with founder Brian Keith Rogers, retain control of domain/hosting accounts and agree the handoff.
 
