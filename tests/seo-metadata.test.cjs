@@ -94,3 +94,24 @@ for (const page of ['index.html','our-apps/index.html']) {
 
 assert.match(read('about/index.html'), /id="about-step-legibility"/);
 assert.match(read('about/index.html'), /\.about-steps p\{color:#efe3d0/);
+
+// The portfolio remains one canonical, indexable collection; detail and demo noindex policy stays intact.
+const gallery=read('our-work/index.html');
+const galleryTitle='Website &amp; Spreadsheet Portfolio | Rogers Holdings LLC';
+assert.ok(gallery.includes('<title>'+galleryTitle+'</title>'));
+for(const tag of ['og:title','twitter:title'])assert.ok(gallery.includes('="'+tag+'" content="'+galleryTitle+'"'));
+const galleryGraph=JSON.parse(gallery.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+const galleryPage=galleryGraph.find(x=>x['@type']==='CollectionPage');
+assert.equal(galleryPage.name,'Website & Spreadsheet Portfolio | Rogers Holdings LLC');
+assert.equal(galleryPage.description,gallery.match(/<meta name="description" content="([^"]+)"/)[1]);
+assert.match(gallery, /href="\/website-creation\/">Explore website design/);
+assert.match(gallery, /href="\/services\/#spreadsheets">custom spreadsheets/);
+assert.match(gallery, /href="\/services\/#custom-web-apps">web app development/);
+assert.match(website, /href="\.\.\/our-work\/">Browse our website and spreadsheet portfolio/);
+const repair=read('spreadsheet-repair/index.html');
+assert.match(repair, /separate project with its own agreed scope and quote/);
+assert.match(repair, /href="\.\.\/our-work\/#missys-squishies">See a real custom workbook example/);
+assert.match(gallery, /id="missys-squishies"/);
+assert.match(gallery, /Client workbook · redacted preview/);
+assert.equal([...gallery.matchAll(/<article class="work-exhibit"/g)].length,17);
+console.log('PASS portfolio discovery: aligned search metadata, descriptive internal routes and separate custom workbook proof; existing noindex policy preserved.');
