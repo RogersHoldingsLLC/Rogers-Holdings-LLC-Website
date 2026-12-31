@@ -164,8 +164,8 @@ assert.doesNotMatch(packages, /<form\b|<input\b|Starter|Enhanced|Complete tier|\
 const publicSmsFiles = publicTextFiles.filter((relativePath) => (
   /sms:/i.test(fs.readFileSync(path.join(OUTPUT_ROOT, relativePath), 'utf8'))
 ));
-assert.deepEqual(publicSmsFiles, ['brian/index.html'], 'only the digital business card may contain an SMS action');
-assert.equal((publicText.match(/sms:/gi) ?? []).length, 1, 'public artifact must contain exactly one SMS URI');
+assert.deepEqual(publicSmsFiles, ['about/index.html', 'brian/index.html'], 'SMS is restricted to the original and integrated digital business card');
+assert.equal((publicText.match(/sms:/gi) ?? []).length, 2, 'public artifact must contain exactly one SMS URI per digital business card');
 
 const homepage = fs.readFileSync(path.join(OUTPUT_ROOT, 'index.html'), 'utf8');
 assert.match(homepage, /href="\/about\/"/);
@@ -174,6 +174,19 @@ const businessPhone = vcard.match(/^TEL;TYPE=CELL,VOICE:(\+1\d{10})\s*$/m)?.[1];
 assert.ok(businessPhone, 'public vCard must contain a valid US business number');
 const [area, prefix, local] = businessPhone.slice(2).match(/^(\d{3})(\d{3})(\d{4})$/).slice(1);
 const businessDisplay = [area, prefix, local].join('-');
+const integratedAbout = fs.readFileSync(path.join(OUTPUT_ROOT, 'about/index.html'), 'utf8');
+const integratedCard = integratedAbout.match(/<section class="about-contact-card" id="contact-card"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert.ok(integratedCard, 'About must include the actual contact card');
+assert.equal((integratedCard.match(/href="sms:/gi) ?? []).length, 1, 'integrated card must contain exactly one SMS action');
+assert.ok(integratedCard.includes(`href="sms:${businessPhone}" aria-label="Text Brian Keith Rogers at ${businessDisplay}"`));
+assert.ok(integratedCard.includes(`href="tel:${businessPhone}"`));
+assert.ok(integratedCard.includes('href="mailto:briankeith@rogersholdingsllc.com"'));
+assert.ok(integratedCard.includes('href="../brian/brian-keith-rogers.vcf" download'));
+assert.match(integratedCard, /<button[^>]+data-share>/);
+assert.match(integratedCard, /data-share-status/);
+assert.doesNotMatch(integratedAbout.replace(integratedCard, ''), /sms:/i, 'no SMS links outside the integrated card');
+assert.match(integratedAbout, /src="\.\.\/assets\/js\/digital-business-card\.js" defer/);
+
 assert.ok(homepage.includes(`href="tel:${businessPhone}">Call (${area}) ${prefix}-${local}</a>`));
 const homepageJsonLd = homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(homepageJsonLd, 'homepage structured data is required');
