@@ -142,6 +142,33 @@ body.about-page #approach .about-steps p{color:#efe3d0;font-size:15px;line-heigh
 @media(max-width:760px){body.about-page #approach .about-steps{gap:12px}body.about-page #approach .about-steps>li{padding:16px}}
 @media(prefers-contrast:more){body.about-page #approach .about-steps>li{background:#28251f;border-color:#e3c489}}
 </style>
+<style id="about-digital-business-card">
+  .about-page .about-contact-card{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px 34px;margin:4px 0 0;padding:clamp(18px,3vw,30px);border:1px solid #9d866055;border-top:1px solid #c5ac79;background:linear-gradient(120deg,#252b32,#202327);box-shadow:0 14px 35px #0a0b0d38;border-radius:5px;align-items:center}
+  .about-page .about-card-identity{min-width:0;display:flex;align-items:flex-start;gap:15px}
+  .about-page .about-card-identity img{display:block;flex:0 0 50px;width:50px;height:50px;object-fit:contain}
+  .about-page .about-card-identity>div{min-width:0}
+  .about-page .about-card-identity .eyebrow{margin:0 0 7px;color:#e3c98f;font-size:11px;letter-spacing:.1em}
+  .about-page .about-card-identity h2{margin:0 0 4px;color:#f9f3e8;font:500 clamp(25px,3vw,32px)/1.12 Georgia,serif;letter-spacing:-.02em}
+  .about-page .about-card-role{margin:0;color:#d9d8d3;font-size:14px;line-height:1.5}
+  .about-page .about-card-contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:10px 0 0;font-style:normal;font-size:13px;line-height:1.45}
+  .about-page .about-card-contact a{display:inline-flex;align-items:center;min-height:34px;color:#f4e4bf;max-width:100%;overflow-wrap:anywhere;text-decoration-color:#d8bb80aa;text-underline-offset:3px}
+  .about-page .about-card-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+  .about-page .about-card-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:9px 8px;box-sizing:border-box;border:1px solid #877a62;border-radius:4px;background:#343a41;color:#f8f5ef;font:600 13px/1.2 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+  .about-page .about-card-action:hover{background:#424951;border-color:#d5b77c}
+  .about-page .about-card-action:focus-visible{outline:2px solid #f7dba1;outline-offset:3px}
+  .about-page .about-card-action:disabled{opacity:.65;cursor:wait}
+  .about-page .about-card-action svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .about-page .about-card-save{grid-column:1/-1;min-height:50px;background:#e7c98e;color:#201f1b;border-color:#e7c98e;font-size:14px}
+  .about-page .about-card-save:hover{background:#f4dfb4;color:#201f1b}
+  .about-page .about-card-status{margin:6px 0 0;min-height:1.2em;color:#f1e0ba;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+  .about-page .about-card-status:empty{display:none}
+  body.about-page.durable-site #main-content .about-hero .about-contact-card .eyebrow{color:#e3c98f}
+  body.about-page.durable-site #main-content .about-hero .about-contact-card .about-card-role{color:#d9d8d3}
+  body.about-page.durable-site #main-content .about-hero .about-contact-card .about-card-status{color:#f1e0ba}
+  body.about-page.durable-site #main-content .about-hero .about-contact-card :focus-visible{outline-color:#f7dba1}
+  @media(max-width:900px){.about-page .about-contact-card{grid-template-columns:1fr;gap:18px}}
+  @media(max-width:500px){.about-page .about-card-identity{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px}.about-page .about-card-identity>div{display:contents}.about-page .about-card-identity img{grid-column:1;grid-row:1/4;width:40px;height:40px}.about-page .about-card-identity :is(.eyebrow,h2,.about-card-role){grid-column:2}.about-page .about-card-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.about-page .about-card-contact{grid-column:1/-1;gap:0;display:grid}.about-page .about-card-contact a{min-height:44px}}
+</style>
 </head>
 <body class="interior-page about-page durable-site">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -168,6 +195,47 @@ body.about-page #approach .about-steps p{color:#efe3d0;font-size:15px;line-heigh
           <div class="about-actions"><a class="button button-gold" href="../#contact">Discuss a project <span aria-hidden="true">→</span></a><a class="about-services" href="../services/">See how I can help</a></div>
           <p class="about-scope-note">You’ll get a written scope and price before paid work starts. Further work is agreed separately.</p>
         </div>
+        <section class="about-contact-card" id="contact-card" aria-labelledby="contact-card-heading">
+          <div class="about-card-identity">
+            <img src="../assets/images/brand/rogers-holdings-logo-reversed.png" width="160" height="160" alt="">
+            <div>
+              <p class="eyebrow">Digital business card</p>
+              <h2 id="contact-card-heading">Connect with me</h2>
+              <p class="about-card-role">Brian Keith Rogers · Founder, Rogers Holdings LLC</p>
+              <address class="about-card-contact" aria-label="Direct business contact">
+                <a href="mailto:briankeith@rogersholdingsllc.com">briankeith@rogersholdingsllc.com</a>
+                <a href="tel:+18594044351">859-404-4351</a>
+              </address>
+            </div>
+          </div>
+          <div>
+            <nav class="about-card-actions" aria-label="Contact actions">
+          <a class="about-card-action about-card-save" href="../brian/brian-keith-rogers.vcf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2"/></svg>
+            <span>Save Contact</span>
+          </a>
+          <a class="about-card-action" href="tel:+18594044351">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.5 4.8 5.8c-1.6 1.6.4 6.2 4.5 10.3s8.7 6.1 10.3 4.5l2.3-2.3-4.4-3-2 2c-1.2-.4-2.7-1.4-4.1-2.8s-2.4-2.9-2.8-4.1l2-2-3.5-4.9Z"/></svg>
+            <span>Call</span>
+          </a>
+          <a class="about-card-action" href="sms:+18594044351" aria-label="Text Brian Keith Rogers at 859-404-4351">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H6l-4 2 1.5-4.5A8.5 8.5 0 1 1 21 12Z"/></svg>
+            <span>Text</span>
+          </a>
+          <a class="about-card-action" href="mailto:briankeith@rogersholdingsllc.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            <span>Email</span>
+          </a>
+          
+          <button class="about-card-action" type="button" data-share>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+            <span>Share</span>
+          </button>
+        
+            </nav>
+            <p class="about-card-status" role="status" aria-live="polite" aria-atomic="true" data-share-status></p>
+          </div>
+        </section>
       </div>
     </section>
     <section class="section" id="approach" aria-labelledby="approach-heading">
@@ -202,5 +270,6 @@ body.about-page #approach .about-steps p{color:#efe3d0;font-size:15px;line-heigh
 </footer>
   <script src="../assets/js/site.js?v=snapshot-analytics-20261108" defer></script>
 
+  <script src="../assets/js/digital-business-card.js" defer></script>
 </body>
 </html>
